@@ -1,0 +1,6 @@
+{
+  "name": "Sanjog (সংযোগ)",
+  "description": "Voice-first accessible Bengali digital companion — Find it. Play it. Control it. Just by speaking.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

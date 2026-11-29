@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --sanjog-navy-950: #091022;
+  --sanjog-navy-900: #0e1830;
+  --sanjog-navy-800: #162344;
+  --sanjog-navy-700: #213460;
+  --sanjog-ivory-50: #faf7f1;
+  --sanjog-ivory-100: #f2ece0;
+  --sanjog-ivory-200: #e5dcc9;
+  --sanjog-lavender-200: #e2dafc;
+  --sanjog-lavender-300: #cfc4f7;
+  --sanjog-lavender-400: #b2a1ee;
+  --sanjog-lavender-500: #7f69cc;
+  --sanjog-lavender-600: #5c46ae;
+  --sanjog-ink-primary: #0f182e;
+  --sanjog-ink-secondary: #35425d;
+  --sanjog-surface: #ffffff;
+  --sanjog-surface-soft: #f4efe4;
+  --sanjog-border: rgba(14, 24, 48, 0.13);
+  --sanjog-border-strong: rgba(14, 24, 48, 0.24);
+  --sanjog-focus: #5c46ae;
+  --sanjog-text-scale: 1;
+}
+
+html[data-font-scale="normal"] {
+  --sanjog-text-scale: 1;
+  font-size: 16px;
+}
+
+html[data-font-scale="large"] {
+  --sanjog-text-scale: 1.125;
+  font-size: 18px;
+}
+
+html[data-font-scale="xlarge"] {
+  --sanjog-text-scale: 1.25;
+  font-size: 20px;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--sanjog-ivory-50);
+  color: var(--sanjog-ink-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.62;
+}
+
+h1,
+h2,
+h3,
+.sanjog-display {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary accessible typography helpers — tuned for Bengali matra & vowel-sign clearance */
+.sanjog-hero-heading {
+  text-wrap: balance;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+}
+
+.sanjog-primary-copy {
+  font-size: 1.3rem;
+  line-height: 1.56;
+}
+
+@media (min-width: 768px) {
+  .sanjog-primary-copy {
+    font-size: 1.48rem;
+  }
+}
+
+/* Tactile card surface with disciplined single-elevation shadow */
+.sanjog-card {
+  box-shadow: 0 2px 12px rgba(14, 24, 48, 0.05);
+}
+
+.sanjog-card:hover {
+  box-shadow: 0 10px 24px rgba(14, 24, 48, 0.09);
+}
+
+/* High Contrast Theme Override — pure WCAG AAA contrast */
+html.high-contrast {
+  --sanjog-navy-950: #000000;
+  --sanjog-navy-900: #000000;
+  --sanjog-navy-800: #111111;
+  --sanjog-navy-700: #1f1f1f;
+  --sanjog-ivory-50: #000000;
+  --sanjog-ivory-100: #121212;
+  --sanjog-ivory-200: #222222;
+  --sanjog-lavender-200: #fff0a6;
+  --sanjog-lavender-300: #ffe66d;
+  --sanjog-lavender-400: #ffd43b;
+  --sanjog-lavender-500: #ffd43b;
+  --sanjog-lavender-600: #ffe66d;
+  --sanjog-ink-primary: #ffffff;
+  --sanjog-ink-secondary: #f2f2f2;
+  --sanjog-surface: #0a0a0a;
+  --sanjog-surface-soft: #161616;
+  --sanjog-border: #ffffff;
+  --sanjog-border-strong: #ffffff;
+  --sanjog-focus: #ffe66d;
+}
+
+html.high-contrast body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.high-contrast header,
+html.high-contrast nav button,
+html.high-contrast header button,
+html.high-contrast footer button {
+  color: #ffffff;
+}
+
+html.high-contrast .sanjog-card {
+  background-color: #0a0a0a;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html.high-contrast .sanjog-navy-panel {
+  background: #000000;
+  border: 2px solid #ffe66d;
+  color: #ffffff;
+}
+
+html.high-contrast .sanjog-primary-btn,
+html.high-contrast header .sanjog-primary-btn {
+  background-color: #ffe66d;
+  color: #000000;
+  border: 2px solid #ffffff;
+}
+
+html.high-contrast .sanjog-secondary-btn {
+  background-color: #141414;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+html.high-contrast .sanjog-muted-text {
+  color: #f0f0f0;
+}
+
+/* Focus rings — unmistakably visible for keyboard & assistive tech users */
+*:focus-visible {
+  outline: 3px solid var(--sanjog-focus);
+  outline-offset: 3px;
+}
+
+/* Subtle microphone acoustic ripple & voice bars when genuinely listening */
+@keyframes sanjog-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes sanjog-voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sanjog-listening-ring {
+  animation: sanjog-ripple 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sanjog-listening-ring-delayed {
+  animation: sanjog-ripple 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s infinite;
+}
+
+.sanjog-voice-bar {
+  transform-origin: center;
+  animation: sanjog-voice-bar 0.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Reduced motion compliance */
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanjog-listening-ring,
+  .sanjog-listening-ring-delayed,
+  .sanjog-voice-bar {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+/* Native video captions styling */
+video::cue {
+  background-color: rgba(9, 16, 34, 0.94);
+  color: #faf7f1;
+  font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
