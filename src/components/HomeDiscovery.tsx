@@ -1,18 +1,24 @@
 import {
+  ArrowRight,
   Bookmark,
   BookOpen,
+  Calculator,
   Clock,
   Flame,
   GraduationCap,
+  Headphones,
   HeartPulse,
+  MessageCircle,
   Music,
   Newspaper,
+  PlayCircle,
+  ShieldAlert,
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { VIDEOS } from '../data/videos';
-import type { CategoryId, LanguageMode, VideoItem } from '../types/sanjog';
+import type { CategoryId, LanguageMode, LessonItem, VideoItem } from '../types/sanjog';
 import { toBengaliDigits } from '../utils/webvtt';
 import { VideoCard } from './VideoCard';
 
@@ -20,6 +26,7 @@ interface HomeDiscoveryProps {
   language: LanguageMode;
   popularVideos: VideoItem[];
   recentVideos: VideoItem[];
+  lastLesson: LessonItem | null;
   favoriteCount: number;
   isFavorite: (videoId: string) => boolean;
   onToggleFavorite: (video: VideoItem) => void;
@@ -27,6 +34,13 @@ interface HomeDiscoveryProps {
   onSelectVideo: (video: VideoItem) => void;
   onOpenFavorites: () => void;
   onBrowseAll: () => void;
+  onOpenLearn: () => void;
+  onOpenScamLessons: () => void;
+  onOpenMetaConnect: () => void;
+  onOpenSafety: () => void;
+  onOpenListen: () => void;
+  onOpenTools: () => void;
+  onOpenLesson: (lesson: LessonItem) => void;
 }
 
 function CategoryIcon({ id }: { id: CategoryId }) {
@@ -55,6 +69,7 @@ export function HomeDiscovery({
   language,
   popularVideos,
   recentVideos,
+  lastLesson,
   favoriteCount,
   isFavorite,
   onToggleFavorite,
@@ -62,11 +77,203 @@ export function HomeDiscovery({
   onSelectVideo,
   onOpenFavorites,
   onBrowseAll,
+  onOpenLearn,
+  onOpenScamLessons,
+  onOpenMetaConnect,
+  onOpenSafety,
+  onOpenListen,
+  onOpenTools,
+  onOpenLesson,
 }: HomeDiscoveryProps) {
   const isBn = language === 'bn';
 
   return (
     <div className="space-y-14">
+      {/* Digital Independence Shortcuts: Learn & Grow, Scam Awareness, Meta Connect, Help & Safety */}
+      <section aria-labelledby="companion-hubs-heading">
+        <div className="mb-5">
+          <h2
+            id="companion-hubs-heading"
+            className="text-2xl font-bold text-[var(--sanjog-ink-primary)] sm:text-3xl"
+          >
+            {isBn ? 'শিখুন, যোগাযোগ করুন ও নিরাপদ থাকুন' : 'Learn, Connect & Stay Safe'}
+          </h2>
+          <p className="sanjog-muted-text mt-1 text-base text-[var(--sanjog-ink-secondary)]">
+            {isBn
+              ? 'দৈনন্দিন ডিজিটাল দক্ষতা, হোয়াটসঅ্যাপ সহায়তা এবং জরুরি নিরাপত্তা এক জায়গায়'
+              : 'Everyday digital skills, WhatsApp family connection, and verified safety guidance in one place'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <button
+            type="button"
+            onClick={onOpenLearn}
+            className="sanjog-card flex flex-col justify-between rounded-2xl border border-[var(--sanjog-border)] bg-[var(--sanjog-surface)] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--sanjog-lavender-500)]"
+          >
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--sanjog-lavender-200)] text-[var(--sanjog-navy-900)]">
+                <GraduationCap className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="sanjog-display mt-3 text-xl font-bold text-[var(--sanjog-ink-primary)]">
+                {isBn ? 'শিখুন ও এগিয়ে চলুন' : 'Learn & Grow'}
+              </h3>
+              <p className="sanjog-muted-text mt-1 text-sm text-[var(--sanjog-ink-secondary)]">
+                {isBn
+                  ? 'ইউটিউব, ইনস্টাগ্রাম, AI, সঞ্চয় ও অনলাইন ব্যবসা (১১টি বিভাগ)'
+                  : 'YouTube, Instagram, AI, finance & online business (11 topics)'}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[var(--sanjog-lavender-600)]">
+              <span>{isBn ? 'শেখা শুরু করুন' : 'Open Learning Hub'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenScamLessons}
+            className="sanjog-card flex flex-col justify-between rounded-2xl border border-[#F2B8B5] bg-[#FEF3F2]/55 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#B42318]"
+          >
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FCE8E6] text-[#B42318]">
+                <ShieldAlert className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="sanjog-display mt-3 text-xl font-bold text-[#7A271A]">
+                {isBn ? 'প্রতারণা সচেতনতা' : 'Scam Awareness'}
+              </h3>
+              <p className="mt-1 text-sm text-[#7A271A]/90">
+                {isBn
+                  ? 'OTP, UPI, ডিজিটাল অ্যারেস্ট ও ডিপফেক থেকে বাঁচার বাংলা পাঠ'
+                  : 'Recognise OTP, UPI, digital arrest & deepfake scams'}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#B42318]">
+              <span>{isBn ? 'সতর্ক হোন' : 'Read Safety Lessons'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenMetaConnect}
+            className="sanjog-card flex flex-col justify-between rounded-2xl border border-[#B8D8C0] bg-[#ECF8EF]/65 p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#166534]"
+          >
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#166534]">
+                <MessageCircle className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="sanjog-display mt-3 text-xl font-bold text-[#154C26]">
+                {isBn ? 'সামাজিক যোগাযোগ' : 'Meta Connect'}
+              </h3>
+              <p className="mt-1 text-sm text-[#154C26]/90">
+                {isBn
+                  ? 'হোয়াটসঅ্যাপ শেয়ার, আমার আপনজন ও ফেসবুক-ইনস্টাগ্রাম গাইড'
+                  : 'WhatsApp sharing, Trusted Circle & Meta learning guides'}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#166534]">
+              <span>{isBn ? 'খুলুন' : 'Open Meta Connect'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSafety}
+            className="sanjog-card flex flex-col justify-between rounded-2xl border border-[var(--sanjog-border-strong)] bg-[var(--sanjog-surface)] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--sanjog-navy-900)]"
+          >
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--sanjog-navy-900)] text-[#FAF7F0]">
+                <ShieldAlert className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="sanjog-display mt-3 text-xl font-bold text-[var(--sanjog-ink-primary)]">
+                {isBn ? 'সাহায্য ও নিরাপত্তা' : 'Help & Safety'}
+              </h3>
+              <p className="sanjog-muted-text mt-1 text-sm text-[var(--sanjog-ink-secondary)]">
+                {isBn
+                  ? '১৯৩০ সাইবার হেল্পলাইন, ১১২ জরুরি কল ও Google Maps/Translate'
+                  : '1930 cyber helpline, 112 emergency & Google service handoffs'}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[var(--sanjog-navy-900)]">
+              <span>{isBn ? 'সাহায্য নিন' : 'Open Safety Hub'}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </button>
+        </div>
+
+        {/* Quick Everyday Utilities & Listen Audio Row */}
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={onOpenTools}
+            className="sanjog-card flex items-center justify-between gap-4 rounded-2xl border border-[var(--sanjog-border)] bg-[var(--sanjog-surface)] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--sanjog-lavender-500)]"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--sanjog-navy-900)] text-[#FAF7F0]">
+                <Calculator className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="sanjog-display text-xl font-bold text-[var(--sanjog-ink-primary)]">
+                  {isBn ? 'দৈনন্দিন সরঞ্জাম: ক্যালকুলেটর ও ভারতীয় ঘড়ি' : 'Everyday Tools: Calculator & India Clock (IST)'}
+                </h3>
+                <p className="sanjog-muted-text mt-1 text-sm text-[var(--sanjog-ink-secondary)]">
+                  {isBn
+                    ? 'শতাংশ, GST, সঠিক ভারতীয় সময় (IST) এবং SMS, ইমেইল ও DigiLocker'
+                    : 'Percentage, GST, live Asia/Kolkata time & date, SMS, email & DigiLocker'}
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 shrink-0 text-[var(--sanjog-lavender-600)]" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenListen}
+            className="sanjog-card flex items-center justify-between gap-4 rounded-2xl border border-[var(--sanjog-border)] bg-[var(--sanjog-surface)] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[var(--sanjog-lavender-500)]"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--sanjog-lavender-200)] text-[var(--sanjog-navy-900)]">
+                <Headphones className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="sanjog-display text-xl font-bold text-[var(--sanjog-ink-primary)]">
+                  {isBn ? 'শুনুন: বাংলা সুর, শ্বাসব্যায়াম ও অডিও' : 'Listen: Raga Melodies, Breathing & Audio'}
+                </h3>
+                <p className="sanjog-muted-text mt-1 text-sm text-[var(--sanjog-ink-secondary)]">
+                  {isBn
+                    ? 'চোখের বিশ্রামের জন্য ৮টি আলাদা স্টিরিও অডিও ও স্পষ্ট বিবরণ'
+                    : '8 distinct stereo audio tracks with clear Bengali & English transcripts'}
+                </p>
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 shrink-0 text-[var(--sanjog-lavender-600)]" aria-hidden="true" />
+          </button>
+        </div>
+
+        {lastLesson && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--sanjog-lavender-500)]/60 bg-[var(--sanjog-surface)] px-5 py-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-[var(--sanjog-lavender-600)]">
+                {isBn ? 'শেখা চালিয়ে যান' : 'Continue Learning'}
+              </p>
+              <p className="text-lg font-bold text-[var(--sanjog-ink-primary)]">
+                {isBn ? lastLesson.titleBn : lastLesson.titleEn}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenLesson(lastLesson)}
+              className="sanjog-primary-btn inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--sanjog-navy-900)] px-4 py-2 text-base font-bold text-[#FAF7F0]"
+            >
+              <PlayCircle className="h-5 w-5" aria-hidden="true" />
+              <span>{isBn ? 'পাঠ খুলুন' : 'Resume'}</span>
+            </button>
+          </div>
+        )}
+      </section>
+
       {/* Recently Watched quick-resume shelf — only shown once the user has watched a video */}
       {recentVideos.length > 0 && (
         <section aria-labelledby="recent-heading">
@@ -124,7 +331,7 @@ export function HomeDiscovery({
               id="categories-heading"
               className="text-2xl font-bold text-[var(--sanjog-ink-primary)] sm:text-3xl"
             >
-              {isBn ? 'বিভাগ বেছে নিন' : 'Browse Bengali Categories'}
+              {isBn ? 'ভিডিও বিভাগ বেছে নিন' : 'Browse Bengali Video Categories'}
             </h2>
             <p className="sanjog-muted-text mt-1 text-base text-[var(--sanjog-ink-secondary)]">
               {isBn

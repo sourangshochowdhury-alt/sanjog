@@ -54,9 +54,9 @@ interface VoiceConsoleProps {
 
 const EXAMPLE_PROMPTS = [
   { bn: 'একটা বাংলা গল্প দেখাও', en: 'Show a Bengali story' },
-  { bn: 'রবীন্দ্রসঙ্গীত চালাও', en: 'Play Rabindra Sangeet' },
-  { bn: 'পাটিসাপটা পিঠে', en: 'Patishapta Pithe recipe' },
-  { bn: 'সকালের প্রাণায়াম', en: 'Morning pranayama' },
+  { bn: 'অনলাইন প্রতারণা থেকে বাঁচতে শেখাও', en: 'Teach me online scam safety' },
+  { bn: 'আমি AI শিখতে চাই', en: 'I want to learn AI' },
+  { bn: 'পরিবারকে সাহায্যের মেসেজ পাঠাও', en: 'Send a help message to family' },
 ];
 
 export function VoiceConsole({
@@ -179,16 +179,16 @@ export function VoiceConsole({
         <div className="text-center">
           <p className="text-base font-medium tracking-wide text-[#D5CBF8] sm:text-lg">
             {isBn
-              ? 'বলুন · খুঁজুন · দেখুন · নিয়ন্ত্রণ করুন'
-              : 'Find it · Play it · Control it · Just by speaking'}
+              ? 'খুঁজুন · দেখুন · শিখুন · নিরাপদ থাকুন — শুধু কথা বলে'
+              : 'Find it · Play it · Learn it · Stay safe · Just by speaking'}
           </p>
           <h1 className="sanjog-hero-heading mt-3 text-3xl font-bold text-[#FAF7F1] sm:text-4xl lg:text-5xl">
             {isBn ? 'নমস্কার! সঞ্জোগে স্বাগতম।' : 'Namaskar! Welcome to Sanjog.'}
           </h1>
           <p className="sanjog-primary-copy mx-auto mt-3 max-w-2xl text-[#E9E3D7]">
             {isBn
-              ? 'আপনি কী দেখতে চান, বলুন।'
-              : 'Tell us what you would like to watch today.'}
+              ? 'আপনি কী দেখতে চান, কী শিখতে চান বা কীভাবে সাহায্য চান, বলুন।'
+              : 'Tell us what you want to watch, learn, or get help with today.'}
           </p>
         </div>
 
@@ -556,8 +556,8 @@ export function VoiceConsole({
             <Keyboard className="h-5 w-5 text-[#CFC4F7]" aria-hidden="true" />
             <span>
               {isBn
-                ? 'কথা না বলে লিখতে চান? বাংলা বা ইংরেজিতে লিখুন:'
-                : 'Prefer typing? Write in Bengali or English:'}
+                ? 'লিখে বা ভয়েস টাইপিং (যেমন Wispr Flow) দিয়ে জানান:'
+                : 'Prefer typing or dictation (compatible with Wispr Flow & voice typing)?'}
             </span>
           </label>
           <div className="flex flex-col gap-3 sm:flex-row">

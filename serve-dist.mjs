@@ -24,6 +24,10 @@ const MIME_TYPES = {
   '.vtt': 'text/vtt; charset=utf-8',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.m4a': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
+  '.ogg': 'audio/ogg',
+  '.wav': 'audio/wav',
   '.woff2': 'font/woff2',
 };
 

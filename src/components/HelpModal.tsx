@@ -35,6 +35,17 @@ const EXAMPLE_GROUPS = [
       'ফিরে যাও',
     ],
   },
+  {
+    titleBn: 'শেখা, হোয়াটসঅ্যাপ ও নিরাপত্তার জন্য বলুন',
+    titleEn: 'To learn, share via WhatsApp & stay safe',
+    examples: [
+      'আমাকে অনলাইন প্রতারণা থেকে বাঁচতে শেখাও',
+      'আমি AI শিখতে চাই',
+      'আমাকে টাকা সঞ্চয় করতে শেখাও',
+      'আমার পরিবারের কাউকে সাহায্যের মেসেজ পাঠাতে চাই',
+      'আমার সাহায্য দরকার',
+    ],
+  },
 ];
 
 export function HelpModal({ isOpen, language, onClose, onTryExample }: HelpModalProps) {
@@ -137,14 +148,24 @@ export function HelpModal({ isOpen, language, onClose, onTryExample }: HelpModal
           ))}
         </div>
 
-        {/* Keyboard Shortcuts Note */}
-        <div className="mt-6 rounded-2xl border border-[var(--sanjog-border)] bg-[var(--sanjog-surface-soft)] p-4 text-base text-[var(--sanjog-ink-secondary)]">
-          <strong className="text-[var(--sanjog-ink-primary)]">
-            {isBn ? 'কীবোর্ড শর্টকাট (প্লেয়ারে): ' : 'Keyboard shortcuts (in player): '}
-          </strong>
-          {isBn
-            ? 'Space (চালু/থামান) · বাম/ডান তীর (±১০ সেকেন্ড) · C (সাবটাইটেল)'
-            : 'Space (Play/Pause) · Left/Right Arrows (±10s) · C (Captions)'}
+        {/* Keyboard Shortcuts & Wispr Flow Dictation Note */}
+        <div className="mt-6 space-y-3 rounded-2xl border border-[var(--sanjog-border)] bg-[var(--sanjog-surface-soft)] p-4 text-base text-[var(--sanjog-ink-secondary)]">
+          <p>
+            <strong className="text-[var(--sanjog-ink-primary)]">
+              {isBn ? 'কীবোর্ড শর্টকাট (প্লেয়ারে): ' : 'Keyboard shortcuts (in player): '}
+            </strong>
+            {isBn
+              ? 'Space (চালু/থামান) · বাম/ডান তীর (±১০ সেকেন্ড) · C (সাবটাইটেল)'
+              : 'Space (Play/Pause) · Left/Right Arrows (±10s) · C (Captions)'}
+          </p>
+          <p>
+            <strong className="text-[var(--sanjog-ink-primary)]">
+              {isBn ? 'Wispr Flow ও ডিভাইস ভয়েস টাইপিং: ' : 'Wispr Flow & Device Voice Typing: '}
+            </strong>
+            {isBn
+              ? 'সংযোগের সব লেখা বক্স স্ট্যান্ডার্ড অ্যাক্সেসিবল ফিল্ড—তাই আপনি Wispr Flow বা আপনার ফোন/কম্পিউটারের ভয়েস টাইপিং ব্যবহার করেও লিখতে ও সম্পাদনা করতে পারবেন (কোনো অতিরিক্ত অ্যাকাউন্ট বা প্লাগইন বাধ্যতামূলক নয়)।'
+              : 'All Sanjog text inputs are standard accessible fields—you may use Wispr Flow or your device’s built-in voice typing to dictate and edit freely (neither is required to use Sanjog).'}
+          </p>
         </div>
 
         <div className="mt-6 flex justify-end">

@@ -9,6 +9,7 @@ interface DemoModeDrawerProps {
   language: LanguageMode;
   currentView: ViewMode;
   onClose: () => void;
+  onResetDemo?: () => void;
   onInjectDemoUtterance: (utterance: string) => void;
 }
 
@@ -17,6 +18,7 @@ export function DemoModeDrawer({
   language,
   currentView,
   onClose,
+  onResetDemo,
   onInjectDemoUtterance,
 }: DemoModeDrawerProps) {
   const isBn = language === 'bn';
@@ -71,11 +73,27 @@ export function DemoModeDrawer({
           </p>
         </div>
 
-        {/* 5-Step Guided Hackathon Walkthrough */}
+        {/* Guided Hackathon Walkthrough */}
         <div className="mt-6 space-y-3">
-          <h3 className="text-lg font-bold text-[var(--sanjog-ink-primary)]">
-            {isBn ? 'প্রস্তাবিত ৫-ধাপের ডেমো প্রবাহ' : 'Recommended 5-Step Walkthrough'}
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-lg font-bold text-[var(--sanjog-ink-primary)]">
+              {isBn
+                ? `প্রস্তাবিত ${toBengaliDigits(DEMO_WALKTHROUGH_STEPS.length)}-ধাপের ডেমো প্রবাহ`
+                : `Recommended ${DEMO_WALKTHROUGH_STEPS.length}-Step Walkthrough`}
+            </h3>
+            {onResetDemo && (
+              <button
+                type="button"
+                onClick={() => {
+                  onResetDemo();
+                  onClose();
+                }}
+                className="sanjog-secondary-btn min-h-[40px] rounded-xl border border-[var(--sanjog-border-strong)] bg-[var(--sanjog-surface-soft)] px-3.5 py-1.5 text-sm font-bold text-[var(--sanjog-ink-primary)]"
+              >
+                {isBn ? 'ডেমো রিসেট করুন (হোমে যান)' : 'Reset Demo (Home)'}
+              </button>
+            )}
+          </div>
 
           {DEMO_WALKTHROUGH_STEPS.map((step) => {
             const isSuggestedNow =

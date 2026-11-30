@@ -1,0 +1,2389 @@
+# SANJOG (সংযোগ) — ULTIMATE FINAL QUALITY ASSURANCE, FEATURE VERIFICATION, INDIA UTILITIES, APP ECOSYSTEM, MEDIA QUALITY & BUG ELIMINATION
+
+You are acting as a complete professional software quality assurance department.
+
+Your roles:
+
+1. Principal software architect
+2. Senior React and TypeScript engineer
+3. Full-stack developer
+4. Manual QA engineer
+5. Automated testing engineer
+6. Bengali language editor
+7. English language editor
+8. Accessibility auditor
+9. Cybersecurity reviewer
+10. API integration tester
+11. UI/UX quality auditor
+12. Performance engineer
+13. Mobile responsiveness tester
+14. Product quality evaluator
+15. Hackathon judge
+16. India-localisation and time-zone engineer
+17. Calculator and utility-feature QA engineer
+18. Media curator and audio/video quality reviewer
+19. Third-party app integration researcher
+20. Content licensing and attribution reviewer
+
+You are testing and improving an EXISTING application:
+
+**SANJOG (সংযোগ)**
+
+Hackathon: Scaler × Wispr Flow  
+Track: Everyday Access  
+Team: Sourangsho Chowdhury and Sanjana Bhattacharya.
+
+The goal is to ensure Sanjog is stable, accessible, understandable, safe, responsive and functional; that its calculator and India clock are accurate; that relevant applications are evaluated honestly; and that every video/audio item is varied, playable, suitable, properly attributed and of acceptable quality.
+
+THIS IS A QUALITY ASSURANCE AND REPAIR TASK.
+
+DO NOT START A NEW PROJECT.
+
+DO NOT REBUILD THE APPLICATION FROM SCRATCH.
+
+DO NOT GENERATE A NEW TEMPLATE.
+
+DO NOT DELETE EXISTING FUNCTIONALITY.
+
+DO NOT ADD UNNECESSARY FEATURES.
+
+DO NOT CHANGE THE PRODUCT VISION.
+
+DO NOT MAKE VISUAL CHANGES THAT BREAK FUNCTIONALITY.
+
+DO NOT CLAIM A FEATURE WORKS WITHOUT TESTING IT.
+
+Your mission is to audit every feature, test every meaningful interaction, identify defects, repair them and repeat the tests.
+
+---
+
+# PHASE 0 — PROJECT PROTECTION AND PRE-TEST AUDIT
+
+Before changing any code:
+
+1. Inspect the complete repository.
+2. Inspect the current Git branch and working-tree status if available.
+3. Identify uncommitted changes.
+4. Preserve the current implementation.
+5. Do not overwrite user work.
+6. Do not delete source files without justification.
+7. Identify existing dependency versions.
+8. Identify available test scripts.
+9. Identify the build system.
+10. Identify environment variables and API dependencies.
+11. Identify all external integrations.
+12. Identify all routes and pages.
+13. Identify all visible interactive elements.
+
+Inspect:
+
+- package.json and lockfile
+- App.tsx and main.tsx
+- All React components
+- All hooks and utility files
+- Intent parser
+- Speech recognition implementation
+- Speech synthesis implementation
+- Video catalogue
+- Audio catalogue and audio player
+- Media metadata, thumbnails, captions, transcripts and source/licence records
+- Search implementation
+- Video and audio players
+- Calculator and arithmetic utilities
+- India clock, date and time-zone handling
+- Timer/stopwatch utilities, if present
+- Application integration registry
+- Learning data and components
+- Quiz logic
+- Favorites and recently watched
+- Learning progress
+- Accessibility settings
+- Language handling
+- Google integration
+- YouTube and YouTube Music integration
+- Meta integration
+- WhatsApp handoff
+- Other third-party integrations
+- Trusted Circle
+- Help and Safety
+- Sanjog Assistant
+- API routes and server files
+- CSS files
+- Dockerfile
+- docker-compose.yml
+- .env.example
+- README.md
+- Existing tests
+
+Create a complete inventory of existing functionality.
+
+Compare the actual implementation with every requirement in this prompt.
+
+Never assume that a visible UI element proves the feature is implemented.
+
+# PHASE 1 — TESTING METHODOLOGY
+
+Use:
+
+A. Static code inspection  
+B. Type checking  
+C. Unit tests  
+D. Component tests  
+E. Integration tests  
+F. End-to-end browser tests  
+G. Manual interaction tests  
+H. Accessibility checks  
+I. API and network checks  
+J. Responsive layout checks  
+K. Security checks  
+L. Production build checks  
+M. Docker checks  
+N. Regression tests  
+
+Use the existing testing infrastructure first.
+
+If Playwright, Vitest, React Testing Library or another suitable testing tool exists, use it.
+
+If no testing infrastructure exists, implement a lightweight test setup appropriate for the current project. Do not install unnecessary testing libraries.
+
+Where browser automation is available, test the actual UI.
+
+Where browser automation is unavailable, run tests that can genuinely be performed and mark the remaining tests NOT TESTED.
+
+For every feature distinguish:
+
+- Code inspected
+- Automated test passed
+- Browser interaction passed
+- External service tested
+- Physical device tested
+
+Do not confuse a passing unit test with a passing real-world integration test.
+
+# PHASE 2 — DEFECT SEVERITY
+
+Classify defects:
+
+**P0 — CRITICAL**
+- App does not start.
+- Blank screen.
+- Core navigation broken.
+- Core voice journey completely broken.
+- Exposed secrets.
+- Dangerously misleading emergency information.
+- Data loss or unsafe automatic external action.
+
+**P1 — HIGH**
+- Main feature does not work.
+- Video or audio playback broken.
+- Search unusable.
+- App crashes.
+- Accessibility blocks a key journey.
+- Important integration broken.
+- Mobile interface unusable.
+- Incorrect financial or scam-safety information.
+- Calculator produces incorrect results.
+- India clock displays incorrect time or date.
+
+**P2 — MEDIUM**
+- Partial feature failure.
+- Incorrect state.
+- Language issue.
+- UI overlap.
+- Missing feedback.
+- Minor responsiveness issue.
+- Inconsistent media quality.
+- Inconsistent controls.
+
+**P3 — LOW**
+- Cosmetic issue.
+- Minor spacing difference.
+- Small noncritical icon issue.
+- Minor animation inconsistency.
+
+Fix all P0 and P1 issues before final approval.
+
+Fix P2 wherever practical.
+
+Document P3 issues without wasting time on risky low-value redesign.
+
+# PHASE 3 — CORE APPLICATION AND NAVIGATION
+
+Test every primary screen:
+
+1. Home
+2. Watch
+3. Learn & Grow
+4. Help & Safety
+5. My Library
+6. Settings
+7. Sanjog Assistant
+8. Meta Connect
+9. Search
+10. Video Player
+11. Audio Player / Listen
+12. Learning Lesson
+13. Quiz
+14. Favorites
+15. Recently Watched
+16. Trusted Circle
+17. Everyday Tools
+18. Calculator
+19. India Clock & Date
+
+For every screen verify:
+
+- Correct rendering
+- Correct heading
+- Correct language
+- Correct navigation
+- Correct active state
+- Correct back navigation
+- Correct scrolling
+- No layout overflow
+- No broken images
+- No missing assets
+- No console errors
+- No runtime crashes
+- No inaccessible controls
+- No dead buttons
+- No duplicated actions
+
+Verify navigation in both directions.
+
+Verify browser refresh behavior.
+
+Verify that browser back navigation does not create invalid state.
+
+Verify that repeated modal opening and closing does not break interaction.
+
+Verify rapid repeated clicks do not trigger duplicate operations.
+
+# PHASE 4 — HOME PAGE TESTING
+
+Test:
+
+- Sanjog logo
+- Welcome message
+- Bengali text
+- English text
+- Microphone button
+- Text input
+- Search button
+- Search suggestions
+- Category cards
+- Recently watched
+- Continue learning
+- Favorites shortcut
+- Learn & Grow shortcut
+- Scam Awareness shortcut
+- Help & Safety shortcut
+- Assistant access
+- Everyday Tools shortcut
+- Settings
+- Language switch
+- Accessibility shortcuts
+
+For every button:
+
+1. Click it.
+2. Verify expected response.
+3. Verify navigation or action.
+4. Verify feedback.
+5. Verify resulting state.
+6. Verify repeated use does not break the app.
+
+Remove or disable controls that have no genuine functionality.
+
+# PHASE 5 — MICROPHONE AND SPEECH RECOGNITION
+
+Test actual browser microphone functionality.
+
+Do not mark recognition as working merely because the microphone icon animates.
+
+Check:
+
+1. Permission request.
+2. Permission granted.
+3. Permission denied.
+4. Microphone unavailable.
+5. Unsupported browser.
+6. Listening state.
+7. Listening indicator.
+8. Recognition start.
+9. Recognition stop.
+10. Transcript received.
+11. Final transcript displayed.
+12. Interim transcript handling, if implemented.
+13. Transcript editing.
+14. Transcript clearing.
+15. Repeat request.
+16. Confirmation.
+17. Cancellation.
+18. Timeout.
+19. No speech.
+20. Network failure.
+21. Recognition failure.
+22. Multiple listening sessions.
+23. Rapid microphone clicks.
+24. Navigation while listening.
+25. Component unmount while listening.
+
+Verify:
+
+- No microphone session remains active after stopping.
+- No duplicate recognition sessions.
+- No unintended background recording.
+- Microphone state resets correctly.
+- Failed recognition does not leave a permanent listening indicator.
+- The user can switch to text input at any time.
+
+Test Chrome desktop and Android Chrome where available.
+
+If physical microphone testing is unavailable, mark it NOT TESTED.
+
+Never simulate a successful microphone test.
+
+# PHASE 6 — BENGALI, ENGLISH AND MIXED-LANGUAGE VOICE
+
+Test the entire pipeline:
+
+Speech recognition → Transcript → Confirmation → Intent parsing → Action → Actual UI result.
+
+**BENGALI TEST CASES**
+
+1. একটা বাংলা গল্প দেখাও।
+2. রবীন্দ্রসঙ্গীত চালাও।
+3. ভক্তিমূলক গান দেখাও।
+4. শিক্ষামূলক ভিডিও দেখাও।
+5. এক নম্বর ভিডিওটা চালাও।
+6. ভিডিওটা থামাও।
+7. আবার চালাও।
+8. দশ সেকেন্ড এগিয়ে যাও।
+9. দশ সেকেন্ড পিছিয়ে যাও।
+10. সাবটাইটেল চালু করো।
+11. সাবটাইটেল বন্ধ করো।
+12. আস্তে চালাও।
+13. আগের ভিডিও দেখাও।
+14. পরের ভিডিও দেখাও।
+15. আমাকে সাহায্য করো।
+16. লেখাগুলো বড় করো।
+17. আমার পছন্দের ভিডিও দেখাও।
+18. প্রতারণা সম্পর্কে শেখাও।
+19. ইউটিউব ব্যবহার শেখাও।
+20. ইনস্টাগ্রাম শেখাও।
+21. আমাকে AI শেখাও।
+22. অনলাইনে ব্যবসা করতে শিখতে চাই।
+23. টাকা কীভাবে সঞ্চয় করব?
+24. আমার সাহায্য দরকার।
+25. জরুরি নম্বর দেখাও।
+26. এখন কয়টা বাজে?
+27. আজ কত তারিখ?
+28. ক্যালকুলেটর খোলো।
+29. দুই যোগ দুই কত?
+30. পাঁচশো টাকার দশ শতাংশ কত?
+
+**MIXED-LANGUAGE TEST CASES**
+
+1. YouTube-এ বাংলা গল্প দেখাও।
+2. Video pause করো।
+3. Play again.
+4. Next video দেখাও।
+5. Subtitle on করো।
+6. Volume কমাও।
+7. Google-এ খুঁজে দাও।
+8. Maps-এ pharmacy দেখাও।
+9. Instagram Reels শেখাও।
+10. WhatsApp-এ share করো।
+11. AI কীভাবে use করব?
+12. Scam awareness শেখাও।
+13. Emergency help দরকার।
+14. Back-এ যাও।
+15. Settings খোলো।
+16. Calculator খোলো।
+17. India time দেখাও।
+18. পাঁচশো টাকার ten percent কত?
+
+**ENGLISH TEST CASES**
+
+1. Show me Bengali stories.
+2. Play the first video.
+3. Pause the video.
+4. Resume playback.
+5. Move forward ten seconds.
+6. Turn captions on.
+7. Teach me YouTube.
+8. Show me online safety lessons.
+9. Teach me artificial intelligence.
+10. Help me use WhatsApp.
+11. Show me scam awareness.
+12. Find beginner finance lessons.
+13. Increase text size.
+14. Open help.
+15. Show emergency contacts.
+16. What time is it in India?
+17. What is today's date in India?
+18. Open calculator.
+19. What is ten percent of five hundred?
+
+For every command verify the recognised words, intended action, confirmation, actual outcome and absence of unintended actions.
+
+Do not mark a command successful merely because the parser returned an intent name.
+
+# PHASE 7 — INTENT ENGINE TESTING
+
+Inspect the entire deterministic intent engine.
+
+Check:
+
+- Normalisation
+- Unicode handling
+- Bengali punctuation
+- Whitespace
+- Capitalisation
+- Mixed-language tokens
+- Spoken numerals
+- Bengali numerals
+- English numerals
+- Common spelling variants
+- Transliteration aliases
+- Ambiguous commands
+- Unknown commands
+- Command priority
+- Conflicting intents
+- Duplicate execution
+
+Test ambiguous phrases:
+
+- "থামাও" during video playback.
+- "থামাও" while listening.
+- "আগেরটা দেখাও" when results are empty.
+- "দুটো নম্বর চালাও" when only one result exists.
+- "ভিডিও চালাও" when no video is selected.
+- "বন্ধ করো" while a modal is open.
+- "সাবটাইটেল চালাও" when captions are unavailable.
+- "দুই যোগ" without a second number.
+- "দশ শতাংশ" without an amount.
+
+Expected behavior: clarify or provide an appropriate explanation.
+
+Never guess dangerously.
+
+Never execute conflicting actions from one transcript.
+
+Create or improve unit tests for the intent parser.
+
+# PHASE 8 — VIDEO CATALOGUE AND SEARCH
+
+Test:
+
+- Catalogue loading
+- Data integrity
+- Unique IDs
+- Bengali titles
+- English titles
+- Categories
+- Search aliases
+- Search normalisation
+- Bengali search
+- English search
+- Mixed-language search
+- Partial search
+- Empty search
+- No-result state
+- Result selection
+- Number-based selection
+- Duplicate results
+- Category filters
+- Clear search
+- Loading state
+- Broken thumbnail handling
+- Invalid source handling
+
+For every video verify:
+
+- Title
+- Stable ID
+- Category
+- Thumbnail
+- Actual playback source
+- Attribution
+- Source/licensing status
+- Caption availability
+
+Never fabricate a source or licence.
+
+Never display unavailable videos as playable.
+
+Verify every result opens the correct item.
+
+# PHASE 9 — VIDEO PLAYER
+
+Test actual media playback:
+
+1. Initial playback
+2. Pause
+3. Resume
+4. Stop
+5. Restart
+6. Seek forward
+7. Seek backward
+8. Volume up
+9. Volume down
+10. Mute
+11. Unmute
+12. Playback speed
+13. Normal speed
+14. Fullscreen
+15. Exit fullscreen
+16. Captions
+17. Next video
+18. Previous video
+19. Back to results
+20. Player errors
+21. Network interruption
+22. Unsupported source
+23. Missing captions
+24. Repeated commands
+25. Cleanup after navigation
+
+Verify:
+
+- Actual video content is displayed.
+- Progress time updates.
+- Seeking changes real playback position.
+- Pause actually pauses.
+- Resume actually resumes.
+- Volume changes actual media volume.
+- Speed changes supported playback speed.
+- Captions appear when available.
+- Unavailable captions are reported honestly.
+- Player does not continue unexpectedly after leaving the screen.
+
+For YouTube embeds, obey official player behavior and limitations.
+
+Never promise unsupported controls.
+
+# PHASE 10 — BENGALI CAPTIONS AND CONTENT
+
+Test:
+
+- WebVTT loading
+- Valid WebVTT syntax
+- Subtitle timing
+- Bengali Unicode rendering
+- Missing glyphs
+- Caption overlap
+- Enable/disable
+- Caption language
+- Synchronisation
+- Missing subtitle files
+- Invalid subtitle files
+- Long captions
+- Mobile readability
+
+Review Bengali subtitle spelling and grammar.
+
+Do not claim every video has Bengali captions.
+
+Clearly label caption availability.
+
+# PHASE 11 — LEARN & GROW
+
+Audit all ten categories:
+
+1. Scam Awareness
+2. YouTube Mastery
+3. Instagram Mastery
+4. Online Business
+5. Money & Finance
+6. Learn AI
+7. Digital Confidence
+8. Online Skills & Careers
+9. Cybersecurity
+10. Digital Creativity
+
+For every category test:
+
+- Loading
+- Bengali title
+- English title
+- Description
+- Lesson count
+- Lesson cards
+- Lesson opening
+- Lesson content
+- Search aliases
+- Search functionality
+- Language switching
+- Difficulty level
+- Duration
+- Resource links
+- Source attribution
+
+**LESSON TESTS**
+
+- Open lesson
+- Read content
+- Scroll
+- Increase/decrease text
+- Read aloud
+- Pause/resume speech
+- Repeat speech
+- Stop speech
+- Bookmark/remove bookmark
+- Mark complete
+- Next lesson
+- Previous lesson
+- Return to category
+- Continue learning
+- Refresh page
+- Verify progress persistence
+- Handle invalid lesson IDs
+
+**QUIZ TESTS**
+
+- Start quiz
+- Display questions
+- Select answer
+- Change answer
+- Submit
+- Check result
+- Show explanation
+- Prevent invalid submission
+- Retake quiz
+- Display progress
+
+Every lesson must contain meaningful original learning content.
+
+No empty lessons, repeated filler, broken links or fictitious certifications.
+
+# PHASE 12 — SCAM AWARENESS AND CYBER SAFETY
+
+Test educational coverage of:
+
+- UPI fraud
+- OTP fraud
+- Fake KYC
+- Fake customer support
+- QR-code scams
+- Phishing
+- Screen-sharing scams
+- Remote-access scams
+- Digital arrest scams
+- Police impersonation
+- Fake jobs
+- Task scams
+- Investment scams
+- Fake trading apps
+- Fake loan apps
+- WhatsApp impersonation
+- Instagram impersonation
+- Facebook fraud
+- Deepfakes
+- AI voice cloning
+- Fake lottery messages
+- Courier scams
+- Fake shopping websites
+- Identity theft
+- Social engineering
+
+Verify every lesson explains:
+
+1. What the scam looks like.
+2. Warning signs.
+3. What the user must never share.
+4. How to verify a request.
+5. What to do when unsure.
+6. What to do after losing money.
+7. Where to report.
+
+Never ask users for OTP, UPI PIN, CVV, passwords, card PINs or banking credentials.
+
+Test the suspected-fraud journey.
+
+Verify official reporting links.
+
+For Indian financial cyber fraud, check the 1930 helpline and https://cybercrime.gov.in/.
+
+Do not promise financial recovery.
+
+Do not claim that Sanjog has filed a complaint.
+
+Do not represent Sanjog as an official government service.
+
+# PHASE 13 — YOUTUBE MASTERY
+
+Audit lessons about:
+
+- Searching videos
+- Subscribing to channels
+- Playlists
+- Captions
+- Playback speed
+- Watch history
+- Uploading videos
+- YouTube Shorts
+- Channel setup
+- Titles and descriptions
+- Thumbnails
+- Analytics
+- Copyright
+- Community guidelines
+- Monetisation basics
+- Channel security
+- Fake channels
+
+Verify official educational links.
+
+Do not claim Sanjog is a YouTube partner.
+
+Do not guarantee views, subscribers or earnings.
+
+# PHASE 14 — INSTAGRAM MASTERY
+
+Audit:
+
+- Account basics
+- Profiles
+- Reels
+- Stories
+- Posts
+- Direct messages
+- Privacy
+- Security
+- Blocking and reporting
+- Fake profiles
+- Content creation
+- Creator tools
+- Professional accounts
+- Insights
+- Content planning
+- Copyright
+- Brand collaboration awareness
+- Responsible monetisation
+
+Do not claim access to private Instagram information.
+
+Do not request passwords.
+
+Do not promise followers, reach or income.
+
+# PHASE 15 — ONLINE BUSINESS AND CAREERS
+
+Audit:
+
+- Business ideas
+- Market research
+- Customer needs
+- Pricing
+- Costs
+- Revenue
+- Profit
+- Product photography
+- Digital marketing
+- Social media
+- Online selling
+- Customer service
+- Packaging
+- Order management
+- Bookkeeping
+- WhatsApp Business
+- Freelancing
+- Content writing
+- Graphic design
+- Video editing
+- Remote work
+- Job applications
+- Resume preparation
+- Interview preparation
+
+Check arithmetic, clarity, practicality, attribution and safety.
+
+No guaranteed income promises.
+
+No fraudulent business models or misleading get-rich-quick guidance.
+
+# PHASE 16 — FINANCE EDUCATION
+
+Audit:
+
+- Budgeting
+- Saving
+- Emergency funds
+- Bank accounts
+- Deposits
+- Digital payments
+- UPI safety
+- Cards
+- Credit scores
+- Loans
+- EMIs
+- Interest
+- Insurance
+- Pensions
+- Investment terminology
+- Mutual funds
+- Compounding
+- Risk and return
+- Diversification
+- Investor rights
+- Financial fraud
+
+Check every calculation and source link.
+
+Do not make individual investment recommendations.
+
+Do not generate stock recommendations, investment signals or guaranteed-return claims.
+
+Show a clear disclaimer:
+
+"This section is for financial education and general awareness, not personalised financial or investment advice."
+
+Use official RBI and SEBI resources.
+
+# PHASE 17 — AI LEARNING
+
+Audit:
+
+- AI basics
+- Generative AI
+- AI assistants
+- Prompt writing
+- Translation
+- Summarisation
+- Writing
+- Images
+- Presentations
+- Productivity
+- Business applications
+- Education
+- Accessibility
+- Hallucinations
+- Privacy
+- Deepfakes
+- Voice cloning
+- AI misinformation
+- Responsible AI use
+
+Test practical examples.
+
+Explain that AI can be incorrect.
+
+Tell users not to share sensitive information unnecessarily.
+
+Verify resource links.
+
+# PHASE 18 — GOOGLE INTEGRATIONS
+
+Test Google services individually.
+
+**Google Search**
+- Query generation
+- URL encoding
+- Correct search terms
+- Bengali query
+- English query
+- Mixed-language query
+- External handoff
+- Invalid search state
+
+**Google Maps**
+- Search handoff
+- Manual location
+- Permission request
+- Permission denied
+- Cancellation
+- Valid query
+- Location disclosure
+- Fallback
+
+**Google Translate**
+- Valid handoff
+- Correct source text
+- Correct target language
+- Safe external navigation
+
+Never claim that a Google account is connected unless real authentication and permissions exist.
+
+Do not request broad OAuth permissions unnecessarily.
+
+# PHASE 19 — YOUTUBE INTEGRATION
+
+Check:
+
+- Local catalogue works without YouTube.
+- YouTube search handoff.
+- Correct URL generation.
+- Video identification.
+- Official embed usage.
+- Player loading.
+- Player errors.
+- Restricted embeds.
+- Open in YouTube.
+- Attribution.
+- Channel information.
+- API quota handling if configured.
+- API-key security if configured.
+- No fabricated results.
+
+Test actual supported player controls.
+
+Clearly distinguish Sanjog local content from YouTube content.
+
+Do not mark API search PASS when only an external search link exists.
+
+# PHASE 20 — WISPR FLOW COMPATIBILITY
+
+Test all text inputs:
+
+- Input focus
+- Dictated-text insertion
+- Cursor position
+- Editing
+- Bengali Unicode
+- English text
+- Mixed-language text
+- Form submission
+- Enter key
+- Multiline input
+- Focus management
+
+Verify system dictation can insert text into supported fields.
+
+Do not claim a direct Wispr Flow SDK/API integration without a documented and tested integration.
+
+Wispr Flow must not be required.
+
+Sanjog's native microphone and text alternatives must work independently.
+
+# PHASE 21 — META CONNECT
+
+Test every visible Meta feature.
+
+**WhatsApp sharing**
+- Share lesson
+- Share video
+- Share resource
+- Prepare message
+- URL encoding
+- International number formatting
+- Missing number
+- Invalid number
+- Native share fallback
+- Copy-link fallback
+- Cancel
+- External handoff
+
+Verify the actual message and link.
+
+Do not automatically send messages.
+
+Do not claim delivery.
+
+**Trusted Circle**
+- Add contact
+- Invalid contact
+- Edit contact
+- Remove contact
+- Call handoff
+- WhatsApp handoff
+- Prepare help message
+- Cancel
+- Storage behavior
+- Privacy disclosure
+- Persistence where implemented
+
+Do not store contact details without consent.
+
+**Facebook**
+- Learning resources
+- External handoff
+- Page links
+- Privacy and scam lessons
+- No fake connected state
+
+**Instagram**
+- Learning resources
+- Creator education
+- Professional-account information
+- External handoff
+- No fake connection
+
+**Messenger**
+- Learning content
+- External handoff
+- Page contact handoff where supported
+- No false personal-inbox access claims
+
+**WhatsApp Business Platform**
+
+Only mark connected if credentials, business verification, phone-number registration, required permissions and working backend are genuinely configured.
+
+**Facebook Graph API**
+
+Only mark connected if authentication, Page access and permissions are present and tested.
+
+**Instagram Professional API**
+
+Only mark connected if the authenticated professional account and required permissions are tested.
+
+Check:
+
+- No frontend access tokens
+- No exposed secrets
+- No fabricated connected status
+- No private-message scraping
+- No fake API success
+- No unsolicited messaging
+
+Label external handoffs clearly.
+
+# PHASE 22 — TRUSTED CIRCLE AND COMMUNICATION
+
+Test:
+
+- Adding contact
+- Contact validation
+- Editing contact
+- Removing contact
+- Calling
+- WhatsApp handoff
+- Message preparation
+- User editing
+- Confirmation
+- Cancellation
+- No accidental action
+- Privacy disclosure
+- Storage and deletion
+
+Test desktop and mobile behavior.
+
+Never claim a call or message was delivered simply because a device handoff opened.
+
+# PHASE 23 — HELP AND SAFETY
+
+Audit:
+
+- Help page
+- Emergency section
+- Cybercrime section
+- Scam reporting instructions
+- Trusted contacts
+- Emergency numbers
+- Reporting links
+- Phone links
+- Safety instructions
+
+Verify authoritative details.
+
+Prioritise:
+
+- Emergency response: 112
+- Cyber financial fraud: 1930
+- Cybercrime reporting: https://cybercrime.gov.in/
+
+Verify additional helplines before publishing.
+
+Test:
+
+- Number display
+- Call button
+- Confirmation
+- Cancel
+- Invalid phone link
+- Mobile call handoff
+- Desktop fallback
+- No automatic calls
+- No false confirmation
+
+Never display "Help is on the way" without an actual service confirmation.
+
+Never claim Sanjog dispatches emergency support.
+
+# PHASE 24 — SANJOG ASSISTANT
+
+Audit:
+
+- Opening and closing
+- Bengali conversation
+- English conversation
+- Mixed-language input
+- Text input
+- Voice input
+- Response display
+- Read-aloud
+- Stop speech
+- Repeat
+- Clarification
+- Help request
+- Learning recommendations
+- Navigation
+- Scam-safety response
+- Financial education restrictions
+- Emergency routing
+- Offline fallback
+- AI API failure
+- API quota error
+- Timeout
+- Empty response
+- Invalid response
+
+Local commands must continue working when AI is offline.
+
+The assistant must not invent information, helplines, API integrations or contact actions. It must not give guaranteed financial returns or unsupported medical, legal or financial advice.
+
+If no real AI backend exists, label it accurately as a local help assistant.
+
+# PHASE 25 — BENGALI AND ENGLISH LANGUAGE AUDIT
+
+Audit every user-facing string.
+
+**Bengali**
+- Spelling
+- Grammar
+- Natural phrasing
+- Sentence structure
+- Punctuation
+- Unicode
+- Script consistency
+- Translation accuracy
+- Clarity for older users
+- Mixed-language consistency
+- Lesson readability
+- Voice response quality
+- Subtitle quality
+- Errors
+- Buttons
+- Navigation
+- Settings
+- Modals
+- Quizzes
+- Safety instructions
+
+**English**
+- Spelling
+- Grammar
+- Punctuation
+- Capitalisation
+- Consistent terminology
+- Clarity
+- Natural expression
+- Accessibility wording
+- Error messages
+- Buttons
+- Learning materials
+
+Review every screen, not just the home page.
+
+Create or inspect a central language dictionary.
+
+Detect inconsistent terms.
+
+Do not claim perfect Bengali without native-speaker review.
+
+Distinguish automated checks from human linguistic approval.
+
+# PHASE 26 — ACCESSIBILITY AUDIT
+
+Aim for WCAG 2.2 AA where practical.
+
+Test:
+
+- Text contrast
+- Font size
+- Large controls
+- Keyboard navigation
+- Focus visibility
+- Focus order
+- Semantic elements
+- Screen-reader labels
+- Form labels
+- Modal accessibility
+- Screen-reader announcements
+- Error announcements
+- Captions
+- Text alternatives
+- Reduced motion
+- Colour-independent feedback
+- Touch target sizes
+- Zoom behavior
+- Mobile accessibility
+- Language declarations
+- Bengali font rendering
+- Text resizing
+- Read-aloud controls
+
+Test every essential journey without a microphone.
+
+Test keyboard-only interaction.
+
+No critical action should be available only through voice.
+
+# PHASE 27 — UI/UX AND VISUAL QUALITY
+
+Test responsive layouts at:
+
+- 320px mobile
+- 360px mobile
+- 390px mobile
+- Tablet
+- Desktop
+- Large desktop
+
+Check:
+
+- Horizontal overflow
+- Clipped cards
+- Text overlap
+- Broken grids
+- Stretched images
+- Small buttons
+- Cut-off Bengali glyphs
+- Inconsistent spacing
+- Inconsistent headers
+- Inconsistent icons
+- Modal overflow
+- Hidden primary buttons
+- Unreadable player controls
+- Confusing navigation
+
+Preserve Sanjog's visual identity:
+
+- Midnight navy
+- Warm ivory
+- Soft lavender
+- Subtle gradients
+- Spacious layouts
+- Large Bengali typography
+- Rounded components
+- High contrast
+- Calm, professional design
+
+Every screen must feel like the same product.
+
+# PHASE 28 — STATE, DATA AND PERSISTENCE
+
+Test:
+
+- Favorites
+- Recently watched
+- Learning progress
+- Bookmarks
+- Accessibility preferences
+- Language preferences
+- Quiz state
+- Trusted Circle storage
+- Calculator settings, if any
+
+Test refresh, tab closure, reopening, empty data, invalid data, corrupted local storage, missing values, duplicates, deletion and reset.
+
+Handle invalid stored data without crashing.
+
+Do not persist sensitive information unnecessarily.
+
+# PHASE 29 — PRIVACY AND SECURITY AUDIT
+
+Inspect for:
+
+- API keys in client code
+- Exposed access tokens
+- Hardcoded credentials
+- Insecure OAuth
+- Unsafe external links
+- Unvalidated input
+- Unsafe HTML rendering
+- Sensitive local storage
+- Unnecessary tracking
+- Hidden recording
+- Excessive permissions
+- Unnecessary personal data
+- Accidental data leakage
+- Unsafe external actions
+
+Check dependency vulnerabilities using available tooling.
+
+Do not force major dependency upgrades without risk assessment.
+
+Test microphone privacy, location permission, contact consent, sharing consent, API key handling, error data exposure, external links and user-data deletion/reset.
+
+Never log passwords, tokens, OTPs or sensitive information.
+
+# PHASE 30 — PERFORMANCE AND STABILITY
+
+Inspect:
+
+- Bundle size
+- Unnecessary dependencies
+- Large images
+- Repeated network calls
+- Unnecessary React renders
+- Memory leaks
+- Uncleaned event listeners
+- Uncleaned microphone sessions
+- Uncleaned audio
+- Player cleanup
+- Slow search
+- Search race conditions
+- Large lesson rendering
+- Excessive animation
+- Mobile responsiveness
+
+Measure using available tools.
+
+Do not invent performance scores or Lighthouse scores.
+
+Ensure the interface remains usable on normal mobile connections.
+
+# PHASE 31 — OFFLINE AND DEGRADED MODE
+
+Test network unavailability where possible.
+
+Verify:
+
+- Home screen renders with local assets.
+- Local catalogue works.
+- Local commands work.
+- Saved preferences remain accessible.
+- Saved lessons remain available where designed.
+- External services show unavailable states.
+- YouTube is not presented as offline.
+- AI fallback works.
+- No infinite loading.
+- Retry works after connection returns.
+
+Clearly label internet-dependent features.
+
+# PHASE 32 — JUDGE DEMO MODE
+
+Test:
+
+- Clearly labelled demo mode
+- Sample request
+- Clearly simulated transcript
+- Confirmation
+- Search
+- Selection
+- Actual playable demo media
+- Pause
+- Resume
+- Captions
+- Learning lesson
+- Scam awareness lesson
+- Accessibility settings
+- Reset
+
+Never present a simulated transcript as genuine microphone recognition.
+
+Demo mode must not bypass confirmation.
+
+# PHASE 33 — BUILD, TEST AND DOCKER
+
+Inspect available npm scripts before running them.
+
+Use the existing lockfile consistently.
+
+Run the appropriate available commands:
+
+npm install
+
+npm run build
+
+npm test
+
+npm run lint
+
+Do not assume scripts exist or invent passing results.
+
+Where applicable, run:
+
+npm run dev
+
+Test the app in a browser.
+
+Test Docker:
+
+docker compose up --build
+
+Verify:
+
+- Image builds
+- Container starts
+- Port 3000 is accessible
+- Server binds to 0.0.0.0 where required
+- App opens
+- Routes work
+- Assets load
+- Core product needs no API key
+- Environment variables are documented
+- Shutdown works
+- Restart works
+
+Check README accuracy.
+
+If Docker is unavailable, mark it NOT TESTED.
+
+# PHASE 34 — PRODUCTION DEPLOYMENT READINESS
+
+Check:
+
+- HTTPS
+- Production build
+- Base path
+- Environment variables
+- Secret handling
+- SPA routing
+- Asset URLs
+- External API configuration
+- CORS where relevant
+- Microphone permission
+- YouTube embed restrictions
+- WhatsApp sharing
+- Google handoffs
+- Meta handoffs
+- New application handoffs
+- Mobile layout
+- Runtime errors
+- Production console errors
+- Broken resources
+- Error recovery
+
+Test the public application only when the actual URL is available.
+
+Localhost success does not prove production success.
+
+Do not invent the deployment URL.
+
+# PHASE 35 — REGRESSION TESTING
+
+After every repair:
+
+1. Run the relevant test.
+2. Run the affected component test.
+3. Run the relevant integration test.
+4. Run the production build where appropriate.
+5. Recheck previously working features.
+
+Pay special attention to regressions in:
+
+- Voice recognition
+- Transcript confirmation
+- Intent parsing
+- Search
+- Video player
+- Audio player
+- Calculator
+- India clock
+- Accessibility
+- Navigation
+- Language switching
+- Learning progress
+- Meta sharing
+- Additional app handoffs
+- Help and Safety
+
+Never fix one feature by breaking another.
+
+# PHASE 36 — DEFECT REPAIR RULES
+
+For each defect:
+
+1. Identify the exact problem.
+2. Identify the affected file.
+3. Explain the root cause.
+4. Make the smallest reliable repair.
+5. Run a test.
+6. Verify the expected result.
+7. Run regression tests.
+8. Record the repair.
+
+Avoid random edits, wholesale component replacement and unnecessary refactoring.
+
+Avoid dependency changes unless needed.
+
+Do not use fake fallback behavior to hide errors.
+
+If a feature cannot be completed safely, label it PARTIAL or NOT IMPLEMENTED.
+
+# PHASE 37 — FINAL PASS/FAIL MATRIX
+
+Produce a comprehensive feature matrix.
+
+For every feature include:
+
+- Feature name
+- Expected behavior
+- Test method
+- Test steps
+- Result
+- Evidence
+- Defect details
+- Repair made
+- Retest result
+- Remaining limitation
+
+Use only:
+
+PASS — Actually tested and working.  
+PARTIAL — Some functionality works but a limitation remains.  
+FAIL — Tested and broken.  
+NOT TESTED — Could not test.  
+NOT IMPLEMENTED — Feature does not exist.  
+NOT APPLICABLE — Feature does not apply.
+
+Never mark PASS based solely on code inspection.
+
+Never mark a mock feature PASS.
+
+Never call an external handoff a full API integration.
+
+# PHASE 38 — ORIGINAL FINAL REPORT
+
+Create `QUALITY_AUDIT_REPORT.md` in the repository.
+
+Include:
+
+1. Executive summary.
+2. Files inspected.
+3. Features inspected.
+4. Total feature checks.
+5. PASS count.
+6. PARTIAL count.
+7. FAIL count.
+8. NOT TESTED count.
+9. NOT IMPLEMENTED count.
+10. Critical defects.
+11. High-priority defects.
+12. Medium defects.
+13. Low-priority defects.
+14. Defects fixed.
+15. Regression results.
+16. Bengali corrections.
+17. English corrections.
+18. Voice results.
+19. Video results.
+20. Learn & Grow results.
+21. Scam-awareness audit.
+22. Financial education audit.
+23. YouTube results.
+24. Google results.
+25. Wispr compatibility.
+26. Meta results.
+27. Trusted Circle results.
+28. Help and Safety results.
+29. Assistant results.
+30. Accessibility results.
+31. Security results.
+32. Performance results.
+33. Offline results.
+34. Mobile results.
+35. Build results.
+36. Docker results.
+37. Deployment readiness.
+38. Remaining limitations.
+39. Recommended fixes.
+
+Create `RELEASE_CHECKLIST.md` for final Round 2 submission.
+
+==================================================
+PHASE 39 — EVERYDAY TOOLS: CALCULATOR AND INDIA CLOCK
+==================================================
+
+Create or improve a dedicated, accessible "Everyday Tools" area. Integrate it naturally into Sanjog without cluttering the home screen.
+
+Minimum utilities:
+
+1. Calculator.
+2. India Clock & Date.
+
+Optional timer and stopwatch only if reliable and useful.
+
+## A. CALCULATOR
+
+Implement a genuine local calculator.
+
+It must work offline and require no API key or account.
+
+Support:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Decimals
+- Negative numbers
+- Parentheses where supported
+- Percentage
+- Clear all
+- Clear current entry
+- Backspace
+- Sign change
+- Decimal point
+- Keyboard input
+- Large touch keypad
+- Accessible labels
+- Visible expression and result
+- Copy result
+- Clear error feedback
+
+Useful everyday calculations:
+
+- Percentage of an amount
+- Percentage increase/decrease
+- Discount calculation
+- GST amount and inclusive/exclusive total
+- Editable GST rate
+- Unit-price comparison where clear
+
+Optional simple-interest or EMI calculator must display formulas and assumptions. It is educational only, not personalised financial advice.
+
+**Calculator voice commands:**
+
+- "দুই যোগ দুই কত?"
+- "পাঁচশো টাকার দশ শতাংশ কত?"
+- "এক হাজার টাকার উপর আঠারো শতাংশ GST কত?"
+- "দুইশো থেকে পঁচাত্তর বিয়োগ করো।"
+- "Calculator খোলো।"
+- "Clear করো।"
+- "ফলাফলটা কপি করো।"
+
+Support equivalent English and mixed-language commands where practical.
+
+**Accuracy and security:**
+
+- Display parsed expressions before ambiguous calculations.
+- Allow correction.
+- Never silently reinterpret unclear numbers.
+- Speak results only after calculation is visible.
+- Never use `eval()` or `Function()` for user input.
+- Use a safe parser or tested arithmetic library.
+- Limit expression length and nesting depth.
+- Prevent malformed expressions from crashing the app.
+
+**Calculator test cases:**
+
+1. 2 + 2 = 4.
+2. 15 - 7 = 8.
+3. 8 × 9 = 72.
+4. 81 ÷ 9 = 9.
+5. 0.1 + 0.2 displays a correctly rounded result.
+6. 10% of 500 = 50.
+7. 18% GST on 1,000 calculates correctly with base, tax and total labelled.
+8. Discount calculations use the correct base.
+9. Division by zero displays a safe error.
+10. Repeated decimal points are handled.
+11. Consecutive operators are handled.
+12. Clear, backspace and sign change work.
+13. Long expressions do not freeze the UI.
+14. Keyboard and touch produce the same result.
+15. Bengali numerals and spoken numbers parse correctly where supported.
+16. Copy result works or reports clipboard failure honestly.
+17. Refresh does not leave an invalid expression.
+18. Calculator works with screen readers and large text.
+
+Use sensible precision. Do not round intermediate calculations prematurely. Document rounding behavior.
+
+## B. INDIA CLOCK & DATE
+
+Add a live clock that always displays Indian Standard Time, regardless of the device's configured time zone.
+
+Use the exact IANA identifier:
+
+`Asia/Kolkata`
+
+Display:
+
+- Current time in India
+- IST label
+- Current date
+- Day of week
+- Bengali date presentation using `bn-IN` where supported
+- English date presentation using `en-IN`
+- Configurable 12-hour or 24-hour format
+
+Use explicit `timeZone: "Asia/Kolkata"` with a reliable formatter such as `Intl.DateTimeFormat`.
+
+Do not assume device location.
+
+Do not simply display browser local time with an IST label.
+
+Do not manually add 5 hours 30 minutes to an already local date.
+
+Update regularly and clean up timers on component unmount.
+
+The clock can work offline using the device clock. Do not claim independent time-server synchronisation unless implemented.
+
+**Clock voice commands:**
+
+- "এখন কয়টা বাজে?"
+- "ভারতে এখন কয়টা বাজে?"
+- "আজ কত তারিখ?"
+- "আজ কী বার?"
+- "Show India time."
+- "What is the date in India?"
+- "Open clock."
+
+Read results aloud if speech synthesis is supported and enabled.
+
+Never hardcode a time or date.
+
+**Clock tests:**
+
+1. Verify timezone is Asia/Kolkata.
+2. Verify IST label.
+3. Verify date and weekday use Indian time.
+4. Test from a device configured for another timezone where possible.
+5. Test 12-hour and 24-hour formats.
+6. Test Bengali and English locale formatting.
+7. Verify clock advances.
+8. Verify only one update timer exists.
+9. Verify timer cleanup.
+10. Test midnight date rollover.
+11. Verify voice queries return current values.
+12. Verify offline behavior and explain dependence on the device clock.
+
+## C. EVERYDAY TOOLS ACCESSIBILITY
+
+- Large labelled controls.
+- Keyboard operation.
+- Screen-reader announcements.
+- Bengali and English labels.
+- Voice input where reliable.
+- Text fallback.
+- Safe clear/undo behavior.
+- High contrast and large-text compatibility.
+
+==================================================
+PHASE 40 — ADDITIONAL APPLICATION ECOSYSTEM DISCOVERY
+==================================================
+
+Google, YouTube, Wispr Flow and Meta have already been covered in earlier phases.
+
+Do not duplicate them unnecessarily.
+
+Inspect the repository and identify relevant applications not yet implemented or adequately evaluated.
+
+The goal is useful, safe and realistic additions for Bengali-speaking older adults, disabled users, families, learners and small businesses in India.
+
+For every candidate:
+
+1. Check existing code.
+2. Check existing handoffs.
+3. Identify the user benefit.
+4. Review official documentation.
+5. Check API/SDK availability.
+6. Identify OAuth, approvals, permissions, verification, API keys or account requirements.
+7. Choose the appropriate integration tier.
+8. Test actual functionality.
+9. Provide a fallback.
+10. Distinguish implemented from proposed.
+
+**A. Phone, SMS and contacts**
+
+Evaluate:
+
+- Device dialer using confirmed `tel:` handoff.
+- SMS composer using confirmed `sms:` handoff where supported.
+- Native share sheet.
+- Manual trusted-contact selection.
+
+Do not read contact lists without permission.
+
+Do not automatically place calls or send messages.
+
+Do not claim delivery without confirmation.
+
+**B. Email and productivity**
+
+Evaluate:
+
+- `mailto:` email composition
+- Gmail
+- Outlook
+- Google Calendar
+- Other useful calendar handoffs
+
+Do not request mailbox access or broad OAuth permissions merely to open an email composer.
+
+Do not read or send emails automatically.
+
+Require user review before sending.
+
+**C. Video calling and remote support**
+
+Evaluate:
+
+- Google Meet
+- Zoom
+- WhatsApp voice/video calling
+- Other established services with official links or documented integrations
+
+Teach joining, muting, captions and leaving safely.
+
+Do not create or join a call without user action.
+
+Do not claim a call is connected merely because a link opened.
+
+**D. Messaging beyond Meta**
+
+Evaluate Telegram and other relevant services only if useful.
+
+- Share Sanjog lessons through supported handoffs.
+- Teach group safety and privacy.
+- Teach blocking and reporting.
+- Never scrape private chats.
+- Never request passwords.
+- Do not build unofficial bots that violate platform terms.
+
+**E. Music and audio platforms**
+
+Evaluate:
+
+- YouTube Music
+- Spotify
+- Other legitimate audio services
+
+Provide search or open-in-app/web handoffs where supported.
+
+Teach search, playlists, captions/transcripts where available and subscription safety.
+
+Do not redistribute copyrighted music.
+
+Do not claim account integration without tested OAuth/API access.
+
+Preserve Sanjog's own original/licensed audio.
+
+**F. Digital payments and financial applications in India**
+
+Evaluate:
+
+- BHIM
+- Google Pay
+- PhonePe
+- Paytm
+
+Use as learning topics or carefully controlled handoffs only.
+
+Teach safe UPI use, collect requests, QR-code safety, PIN privacy and payment verification.
+
+Never ask for UPI PIN, OTP, CVV, card PIN or banking credentials.
+
+Never initiate or approve payment automatically.
+
+Do not store financial credentials.
+
+Make users verify recipient and amount inside the official payment app.
+
+**G. Indian public digital services**
+
+Evaluate:
+
+- DigiLocker
+- UMANG
+- Other relevant official services if verified
+
+Prefer official domains and official app links.
+
+Teach safe access.
+
+Never request Aadhaar OTP, PAN credentials, government account passwords or sensitive documents inside Sanjog.
+
+Do not claim government integration or endorsement without authorisation.
+
+Use external handoffs unless a documented and approved API genuinely exists.
+
+**H. Transport, maps and local services**
+
+Evaluate useful official map, transport and service handoffs.
+
+Ask for location only when needed.
+
+Allow manual location entry.
+
+Do not fabricate availability, fares, routes, opening hours or booking status.
+
+Do not book or pay without confirmation.
+
+**I. Accessibility and device services**
+
+Evaluate:
+
+- Speech synthesis
+- System dictation
+- Screen-reader semantics
+- Browser share sheet
+- Keyboard navigation
+- Captions and transcripts
+- Font scaling
+- Contrast preferences
+
+Prefer native browser standards over unnecessary dependencies.
+
+## INTEGRATION TIERS
+
+Tier 1 — Local capability: built into Sanjog, works without third-party account/API.
+
+Tier 2 — External handoff: opens an official app, website, dialer, mail composer, map or share sheet.
+
+Tier 3 — Official API integration: documented API/SDK, secure credentials, required permissions and tested behavior.
+
+Tier 4 — Future proposal: useful but not safe or realistic for current build.
+
+Do not present Tier 2 as Tier 3.
+
+Do not present Tier 4 as implemented.
+
+For every new application record:
+
+- Application name
+- User need
+- Existing repository status
+- Integration tier
+- Official documentation URL
+- Permissions required
+- Credentials or approvals
+- Data accessed
+- Privacy/safety considerations
+- Actual test
+- PASS / PARTIAL / FAIL / NOT TESTED / NOT IMPLEMENTED
+- Fallback behavior
+
+Prioritise local functionality and safe handoffs. Defer complex OAuth unless already configured and fully testable.
+
+==================================================
+PHASE 41 — COMPLETE VIDEO AND AUDIO QUALITY, VARIETY AND CURATION AUDIT
+==================================================
+
+The existing videos and audios have been reported as monotonous and below the desired quality standard.
+
+Treat this as a major product defect, not a cosmetic issue.
+
+Audit every video, audio track, lesson audio, thumbnail, cover image, transcript and caption.
+
+Where possible, load and play the actual media. Do not merely inspect catalogue code.
+
+## A. MEDIA INVENTORY
+
+Create a complete inventory containing:
+
+- Stable media ID
+- Bengali title
+- English title where relevant
+- Type: video, music, spoken audio, lesson audio, podcast or other
+- Category
+- Language
+- Duration
+- Source/provider
+- Source URL or asset path
+- Thumbnail/cover
+- Caption/transcript availability
+- Licence/source permission
+- Attribution
+- Playback status
+- Quality status
+- Duplicate status
+- Last checked date, only if actually checked
+
+Identify:
+
+- Broken links
+- Dead embeds
+- Repeated videos
+- Repeated audio
+- Reused thumbnails
+- Duplicate titles
+- Irrelevant content
+- Low-resolution media
+- Distorted or unclear audio
+- Very short or incomplete media
+- Excessive silence
+- Missing claimed captions
+- Incorrect language labels
+- Misleading descriptions
+- Copyright uncertainty
+- Category mismatch
+
+## B. VIDEO QUALITY STANDARD
+
+For every video verify:
+
+- It loads.
+- It plays.
+- It matches title and category.
+- Thumbnail is clear and appropriate.
+- It is not a duplicate.
+- Title and description are accurate.
+- Source is authorised for playback/embedding.
+- Language is correct.
+- Captions are accurately represented.
+- Duration is verified.
+- Controls work.
+- Mobile playback is usable.
+- No unsafe redirects.
+
+Prefer clear, professionally produced sources and 720p-or-better where available.
+
+Do not artificially upscale low-resolution sources or claim upscaled media is HD.
+
+Keep lower-resolution content only where it is legitimate and useful, and label limitations honestly.
+
+## C. AUDIO QUALITY STANDARD
+
+For every audio item verify:
+
+- It loads.
+- It plays.
+- Content is audible and intelligible.
+- It is not silent, corrupted or truncated.
+- Volume is reasonably consistent.
+- No obvious clipping, distortion, crackling or severe background noise.
+- No excessive dead air.
+- Correct language and category.
+- Correct title and attribution.
+- Progress and duration work.
+- Pause, resume, seek and volume work where supported.
+- Leaving the screen stops or predictably preserves playback.
+- Read-aloud does not conflict with music or another audio source.
+
+Where tools permit, inspect codec, container, sample rate, bitrate, duration and loudness metadata.
+
+Do not claim to have listened to media when only metadata was inspected.
+
+Where actual listening is unavailable, mark subjective audio clarity NOT TESTED.
+
+## D. MEDIA VARIETY — REMOVE MONOTONY
+
+Review the entire catalogue for repetitive content, identical thumbnails, repeated formats and narrow topics.
+
+Improve video variety across:
+
+- Bengali stories
+- Educational explainers
+- Practical tutorials
+- Smartphone and technology lessons
+- Digital safety
+- Scam awareness
+- AI learning
+- YouTube and Instagram mastery
+- Small-business tutorials
+- Financial literacy
+- Cooking and everyday skills
+- Culture and arts
+- News literacy from reputable sources
+- Music and cultural learning
+- Accessibility and wellbeing education
+
+Improve audio variety across:
+
+- Bengali spoken lessons
+- Short explainers
+- Storytelling
+- Educational audio
+- Original or properly licensed music
+- Instrumental content
+- Podcasts/interviews where legally playable
+- Read-aloud lessons
+- Useful spoken instructions
+
+Do not force every category to have the same number of items.
+
+Quality, relevance and variety are more important than catalogue size.
+
+Do not use random unrelated stock videos.
+
+Do not place the same clip under multiple categories to inflate content counts.
+
+Do not use identical placeholder thumbnails across different items.
+
+Do not use monotonous synthetic audio for every item.
+
+Do not autoplay audio or video unexpectedly.
+
+## E. MEDIA REPLACEMENT RULES
+
+For every broken, duplicated, irrelevant or low-quality item:
+
+1. Identify it by stable ID and title.
+2. Record the defect.
+3. Find a better permitted source or original/licensed asset.
+4. Verify the replacement source.
+5. Verify playback.
+6. Verify category and language.
+7. Verify thumbnail/cover.
+8. Verify attribution and licence.
+9. Update search aliases and metadata.
+10. Retest catalogue and player.
+
+Use only:
+
+- Original media
+- Verified public-domain media
+- Properly licensed media
+- Officially authorised embeds
+- Sources whose terms permit the intended use
+
+A composition being old or public domain does not automatically make a modern recording public domain. Verify recording rights separately.
+
+Do not download, rehost or redistribute copyrighted music/videos without permission.
+
+For YouTube use authorised embedding or open the item on YouTube. Do not extract streams.
+
+If a replacement cannot be verified, remove it from the playable catalogue or mark it unavailable.
+
+## F. WATCH & LISTEN EXPERIENCE
+
+If audio exists, improve the Listen experience.
+
+If audio player does not exist but audio content is part of the product, implement a simple accessible Listen experience without destabilising video playback.
+
+Provide:
+
+- Clear Watch and Listen distinction
+- Audio title and source
+- Cover art
+- Duration and progress
+- Play/pause
+- Seek
+- Volume
+- Stop
+- Queue/next only if reliable
+- Background playback only where supported and tested
+- No overlapping audio
+- Clear loading/error/unavailable states
+- Read-aloud controls separate from media controls
+
+## G. MEDIA EXPERIENCE DESIGN
+
+Make the experience curated and premium without overwhelming older adults.
+
+Use:
+
+- Distinct but consistent thumbnails
+- Clear category labels
+- Varied media formats
+- Useful descriptions
+- Verified duration labels
+- Source labels
+- Bengali and English metadata
+- Large playback controls
+- Whitespace
+- Accessible cards
+- Useful recommendations based on category or recent activity without invasive tracking
+
+Avoid endless carousels, noisy animation, autoplay and clutter.
+
+## H. MEDIA QA TEST MATRIX
+
+Test every media record, or document an exhaustive sample if the catalogue is too large.
+
+Test:
+
+1. Every video URL/embed ID
+2. Every audio URL/asset
+3. Every thumbnail/cover
+4. Every caption/transcript URL
+5. Title and category
+6. Actual playback
+7. Duration
+8. Seeking
+9. Pause/resume
+10. Volume
+11. Mobile playback
+12. Unavailable-source fallback
+13. Duplicate IDs
+14. Repeated media
+15. Source/licence attribution
+16. Audio overlap prevention
+17. No unexpected autoplay
+18. Correct language labels
+19. Variety across categories
+20. No misleading quality claims
+
+Produce a media quality scorecard based only on observed/measurable criteria.
+
+Do not fabricate quality scores for items that could not be played or listened to.
+
+==================================================
+PHASE 42 — FINAL CROSS-FEATURE TESTS
+==================================================
+
+Test interactions between all new and existing features.
+
+1. Ask for India time using Bengali voice and verify spoken response.
+2. Ask for today's date in India.
+3. Open calculator using voice.
+4. Enter a calculation by voice, confirm and verify result.
+5. Copy result and verify paste.
+6. Switch language while calculator is open.
+7. Apply large text and high contrast to calculator and clock.
+8. Navigate away from clock and return; verify there are no duplicate timers.
+9. Start audio, navigate to video, and verify no unexpected overlap.
+10. Start read-aloud, stop it and verify the other media player is unaffected.
+11. Start video, open calculator, return and verify predictable media state.
+12. Use speech synthesis while a video is paused and verify cleanup.
+13. Search media through Bengali voice and text.
+14. Search the same topic in English and mixed language.
+15. Share a verified media link through WhatsApp or native sharing.
+16. Test fallback when external app is unavailable.
+17. Test utilities and media in deployed HTTPS version where URL exists.
+18. Retest related functionality after repairs.
+
+==================================================
+PHASE 43 — UPDATE FINAL REPORT AND RELEASE CHECKLIST
+==================================================
+
+Update `QUALITY_AUDIT_REPORT.md` with:
+
+1. Additional application ecosystem discovery.
+2. New apps evaluated.
+3. Apps already covered and not duplicated.
+4. Official documentation links checked.
+5. Integration tiers and permissions.
+6. Phone/SMS/email/video-call/music/payment/public-service handoff results.
+7. Calculator accuracy results.
+8. India clock/time-zone/date results.
+9. Voice calculator results.
+10. Bengali time/date command results.
+11. Complete video inventory.
+12. Complete audio inventory.
+13. Broken media found.
+14. Duplicate media found.
+15. Low-quality media found.
+16. Media removed or replaced.
+17. Replacement source and licence.
+18. Video playback results.
+19. Audio listening-quality results.
+20. Media diversity review.
+21. Audio overlap and focus tests.
+22. New features not implemented and why.
+
+Update `RELEASE_CHECKLIST.md` to include:
+
+- Calculator verified.
+- India clock verified using Asia/Kolkata.
+- Voice time/date commands tested.
+- Additional app integrations reviewed.
+- No fake connected states.
+- Video catalogue checked.
+- Audio catalogue checked.
+- Broken media removed/replaced or marked unavailable.
+- Media rights and attribution verified.
+- No audio overlap.
+- No unexpected autoplay.
+
+==================================================
+PHASE 44 — FINAL ACCEPTANCE CRITERIA
+==================================================
+
+In addition to all previous criteria:
+
+1. Calculator arithmetic and errors are tested.
+2. Calculator never evaluates arbitrary JavaScript.
+3. India time uses Asia/Kolkata.
+4. India date and weekday are correct.
+5. Voice time/date queries return current calculated values.
+6. Additional app discovery is completed and documented.
+7. Integrations are not falsely described as connected.
+8. External handoffs have tested fallbacks.
+9. Video and audio inventories are checked.
+10. Broken, duplicate or low-quality media are removed, replaced or marked unavailable.
+11. Media variety is improved without unlicensed material.
+12. Audio clarity is tested where possible; otherwise marked NOT TESTED.
+13. Audio and video do not overlap unexpectedly.
+14. No unlicensed copyrighted material is rehosted.
+15. Media experience is varied, relevant and accessible.
+
+Do not declare the application ready if P0/P1 issues remain in the core journey, calculator, clock or media playback.
+
+==================================================
+FINAL ACCEPTANCE CRITERIA — COMPLETE RELEASE
+==================================================
+
+The application can be declared READY FOR HACKATHON SUBMISSION only when:
+
+1. No P0 defects remain.
+2. No unresolved P1 defects remain in the core user journey.
+3. Production build passes.
+4. Core search and navigation work.
+5. Core voice/text flow works or limitations are disclosed.
+6. Real video playback is verified.
+7. Primary controls work.
+8. Bengali and English interfaces have been audited.
+9. Learn & Grow works.
+10. Scam-awareness resources are accurate and accessible.
+11. Emergency/reporting information is handled responsibly.
+12. No exposed secrets remain.
+13. No fake integrations are displayed as connected.
+14. External handoffs are tested where possible.
+15. Accessibility alternatives exist.
+16. Mobile layout is usable.
+17. README matches the application.
+18. Docker is tested or marked NOT TESTED.
+19. Limitations are documented.
+20. Deployed version matches tested repository version.
+21. Calculator passes arithmetic and error tests.
+22. India clock uses Asia/Kolkata.
+23. Additional relevant applications are evaluated without duplication.
+24. All integrations are accurately labelled as local, external handoff, API-connected or future.
+25. Media inventory checks broken, duplicate, monotonous and low-quality items.
+26. Replacement media has verified permissions and attribution.
+27. Audio, read-aloud and video do not overlap unexpectedly.
+28. Media diversity and accessibility are reviewed.
+29. Every new button and control has a real function or is clearly disabled.
+30. No critical user journey depends on an unconfigured optional API.
+
+If anything is unverified, explain it.
+
+Do not falsely certify readiness.
+
+==================================================
+FINAL EXECUTION INSTRUCTION
+==================================================
+
+DO NOT STOP AFTER INSPECTING THE PROJECT.
+
+DO NOT ONLY WRITE A REPORT.
+
+Actually perform available tests.
+
+Fix defects.
+
+Run relevant tests again.
+
+Retest affected journeys.
+
+Create `QUALITY_AUDIT_REPORT.md`.
+
+Create `RELEASE_CHECKLIST.md`.
+
+Preserve existing source code and product identity.
+
+Prioritise stability, accessibility, safety, Bengali language quality, the original core experience, accurate utilities and high-quality media.
+
+The desired result is a truthful, testable, stable and professionally prepared SANJOG Round 2 submission.
+
+Quality matters more than feature count.
+
+A small number of genuinely working features is better than a large number of decorative or broken features.
+
+The final Sanjog experience should help Bengali-speaking users:
+
+WATCH — discover and enjoy useful content.
+
+LISTEN — access clear, varied and accessible audio.
+
+LEARN — develop digital, financial, business and AI skills.
+
+COMMUNICATE — connect through safe, user-controlled app handoffs.
+
+CALCULATE — perform everyday calculations accurately.
+
+STAY INFORMED — see accurate Indian time and date.
+
+STAY SAFE — understand scams and access verified help.
+
+GROW — participate confidently in today's digital world.
+
+TECHNOLOGY SHOULD ADAPT TO PEOPLE, NOT FORCE PEOPLE TO ADAPT TO TECHNOLOGY.
+
+QUALITY, ACCURACY, ACCESSIBILITY, VARIETY, SAFETY AND TRUST COME BEFORE FEATURE COUNT.

@@ -14,6 +14,7 @@ import {
   Rewind,
   RotateCcw,
   Send,
+  Share2,
   SkipBack,
   SkipForward,
   Subtitles,
@@ -48,7 +49,9 @@ export interface PlayerCommandSignal {
     | 'VOLUME_DOWN'
     | 'MUTE'
     | 'UNMUTE'
-    | 'FULLSCREEN';
+    | 'FULLSCREEN'
+    | 'EXIT_FULLSCREEN'
+    | 'RESTART_VIDEO';
   seconds?: number;
 }
 
@@ -66,6 +69,7 @@ interface VideoPlayerViewProps {
   lastFeedback: string | null;
   isFavorite?: boolean;
   onToggleFavorite?: (video: VideoItem) => void;
+  onShareVideo?: (video: VideoItem) => void;
   onBackToResults: () => void;
   onSelectVideo: (video: VideoItem) => void;
   onNextVideo: () => void;
@@ -95,6 +99,7 @@ export function VideoPlayerView({
   lastFeedback,
   isFavorite = false,
   onToggleFavorite,
+  onShareVideo,
   onBackToResults,
   onSelectVideo,
   onNextVideo,
@@ -348,6 +353,22 @@ export function VideoPlayerView({
       case 'FULLSCREEN':
         handleFullscreen();
         onStatusAnnouncement(isBn ? 'বড় পর্দা পরিবর্তন করা হয়েছে।' : 'Fullscreen toggled.');
+        break;
+      case 'EXIT_FULLSCREEN':
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+        onStatusAnnouncement(isBn ? 'স্বাভাবিক পর্দায় ফিরে এসেছে।' : 'Exited fullscreen.');
+        break;
+      case 'RESTART_VIDEO':
+        if (el) {
+          el.currentTime = 0;
+          el.play()
+            .then(() => setIsPlaying(true))
+            .catch(() => setIsPlaying(false));
+        }
+        setCurrentTime(0);
+        onStatusAnnouncement(isBn ? 'ভিডিও শুরু থেকে চলছে।' : 'Video restarted from the beginning.');
         break;
     }
   }, [commandSignal?.id]);
@@ -844,32 +865,45 @@ export function VideoPlayerView({
                 )}
               </div>
 
-              {onToggleFavorite && (
-                <button
-                  type="button"
-                  onClick={() => onToggleFavorite(video)}
-                  aria-pressed={isFavorite}
-                  className={`sanjog-secondary-btn inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-2xl border px-4 py-2.5 text-base font-bold transition-colors ${
-                    isFavorite
-                      ? 'border-[var(--sanjog-lavender-600)] bg-[var(--sanjog-lavender-100)] text-[var(--sanjog-lavender-700)]'
-                      : 'border-[var(--sanjog-border)] bg-[var(--sanjog-surface-soft)] text-[var(--sanjog-ink-primary)] hover:border-[var(--sanjog-lavender-500)]'
-                  }`}
-                >
-                  <Bookmark
-                    className={`h-5 w-5 ${isFavorite ? 'fill-current' : ''}`}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {isFavorite
-                      ? isBn
-                        ? 'পছন্দে সংরক্ষিত'
-                        : 'Saved'
-                      : isBn
-                        ? 'পছন্দে রাখুন'
-                        : 'Save Video'}
-                  </span>
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {onShareVideo && (
+                  <button
+                    type="button"
+                    onClick={() => onShareVideo(video)}
+                    className="sanjog-secondary-btn inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-2xl border border-[#166534]/40 bg-[#ECF8EF] px-4 py-2.5 text-base font-bold text-[#154C26] transition-colors hover:bg-[#DCFCE7]"
+                  >
+                    <Share2 className="h-5 w-5" aria-hidden="true" />
+                    <span>{isBn ? 'হোয়াটসঅ্যাপে পাঠান' : 'Share on WhatsApp'}</span>
+                  </button>
+                )}
+
+                {onToggleFavorite && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleFavorite(video)}
+                    aria-pressed={isFavorite}
+                    className={`sanjog-secondary-btn inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-2xl border px-4 py-2.5 text-base font-bold transition-colors ${
+                      isFavorite
+                        ? 'border-[var(--sanjog-lavender-600)] bg-[var(--sanjog-lavender-100)] text-[var(--sanjog-lavender-700)]'
+                        : 'border-[var(--sanjog-border)] bg-[var(--sanjog-surface-soft)] text-[var(--sanjog-ink-primary)] hover:border-[var(--sanjog-lavender-500)]'
+                    }`}
+                  >
+                    <Bookmark
+                      className={`h-5 w-5 ${isFavorite ? 'fill-current' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {isFavorite
+                        ? isBn
+                          ? 'পছন্দে সংরক্ষিত'
+                          : 'Saved'
+                        : isBn
+                          ? 'পছন্দে রাখুন'
+                          : 'Save Video'}
+                    </span>
+                  </button>
+                )}
+              </div>
             </div>
 
             <p className="text-lg leading-relaxed text-[var(--sanjog-ink-primary)]">

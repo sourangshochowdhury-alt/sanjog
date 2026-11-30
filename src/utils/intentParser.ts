@@ -1,6 +1,8 @@
 import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
+import { LESSON_CATEGORIES, LESSON_CATEGORY_MAP } from '../data/lessons';
 import { VIDEOS } from '../data/videos';
-import type { CategoryId, ParsedIntent, ViewMode } from '../types/sanjog';
+import type { CategoryId, LessonCategoryId, ParsedIntent, ViewMode } from '../types/sanjog';
+import { parseSpokenMathQuery } from './calculator';
 import { toBengaliDigits } from './webvtt';
 
 export interface ParseContext {
@@ -229,6 +231,21 @@ function stripSearchFillerWords(normalized: string): string {
     .trim();
 }
 
+function detectLessonCategoryInIntent(normalized: string): LessonCategoryId | undefined {
+  let best: { id: LessonCategoryId; weight: number } | null = null;
+  for (const cat of LESSON_CATEGORIES) {
+    for (const kw of cat.keywords) {
+      const normKw = normalizeUtterance(kw);
+      if (normKw && normalized.includes(normKw)) {
+        if (!best || normKw.length > best.weight) {
+          best = { id: cat.id, weight: normKw.length };
+        }
+      }
+    }
+  }
+  return best?.id;
+}
+
 export function parseVoiceIntent(rawText: string, _context: ParseContext = {}): ParsedIntent {
   const trimmed = rawText.trim();
   const normalized = normalizeUtterance(trimmed);
@@ -269,6 +286,297 @@ export function parseVoiceIntent(rawText: string, _context: ParseContext = {}): 
     };
   }
 
+  // 1b. Active Scam / Emergency Safety Priority (never guess — open Safety Hub / guidance)
+  if (
+    /(আমার\s*সঙ্গে.*প্রতারণা|প্রতারণা\s*হয়েছে|ঠকে\s*গেছি|সাইবার\s*ক্রাইম\s*রিপোর্ট|সাইবার\s*অপরাধ\s*রিপোর্ট|কেউ.*otp.*চাইছে|কেউ.*ওটিপি.*চাইছে|পুলিশ\s*বলে\s*টাকা|ডিজিটাল\s*অ্যারেস্ট|scammed|report\s*a?\s*cybercrime|digital\s*arrest)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'SCAM_EMERGENCY',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'জরুরি প্রতারণা সুরক্ষা নির্দেশিকা ও ১৯৩০ সহায়তা খোলা হবে।',
+      summaryEn: 'Opening Scam Emergency guidance and 1930 reporting resources.',
+    };
+  }
+
+  if (
+    /(জরুরি\s*নম্বর|জরুরি\s*সাহায্য|সাহায্য\s*ও\s*নিরাপত্তা|আমার\s*সাহায্য\s*দরকার|emergency\s*numbers?|help\s*and\s*safety|i\s*need\s*help|online\s*safety\s*instructions)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'OPEN_SAFETY',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'সাহায্য ও নিরাপত্তা হাব (১৯৩০ / ১১২) খোলা হবে।',
+      summaryEn: 'Opening the Help & Safety Hub.',
+    };
+  }
+
+  // 1b-ii. General App Help ("আমাকে সাহায্য করো", "Open help")
+  if (/(আমাকে\s*সাহায্য\s*করো|সাহায্য\s*খোলো|কীভাবে\s*ব্যবহার\s*করব|open\s*help|^help$|help\s*guide)/.test(normalized)) {
+    return {
+      type: 'OPEN_HELP',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'সংযোগ ব্যবহারের সহজ নির্দেশিকা (সাহায্য) খোলা হবে।',
+      summaryEn: 'Opening the Sanjog Help guide.',
+    };
+  }
+
+  // 1b-iii. Accessibility Font Size voice commands ("লেখাগুলো বড় করো", "Increase text size")
+  if (
+    /(লেখাগুলো\s*বড়|লেখা\s*বড়|অক্ষর\s*বড়|ফন্ট\s*বড়|increase\s*text\s*size|larger\s*text|bigger\s*text|bigger\s*font|make\s*text\s*larger)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'INCREASE_FONT',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'অক্ষরের মাপ আরও বড় করা হবে।',
+      summaryEn: 'Increasing text size.',
+    };
+  }
+
+  if (
+    /(লেখাগুলো\s*ছোট|লেখা\s*ছোট|অক্ষর\s*ছোট|ফন্ট\s*ছোট|decrease\s*text\s*size|smaller\s*text|smaller\s*font)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'DECREASE_FONT',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'অক্ষরের মাপ স্বাভাবিক/ছোট করা হবে।',
+      summaryEn: 'Decreasing text size.',
+    };
+  }
+
+  // 1b-iv. Phase 39B — Live India Clock & Date (Asia/Kolkata)
+  if (
+    /(এখন\s*কয়টা\s*বাজে|কয়টা\s*বাজে|কটা\s*বাজে|ভারতে\s*এখন\s*কয়টা|ভারতের\s*সময়|সময়\s*কত|show\s*india\s*time|india\s*time|what\s*time\s*is\s*it|current\s*time|time\s*in\s*india)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'TELL_INDIA_TIME',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'ভারতের বর্তমান সময় (IST · Asia/Kolkata) দেখানো ও শোনানো হবে।',
+      summaryEn: 'Showing and announcing current India time (IST).',
+    };
+  }
+
+  if (
+    /(আজ\s*কত\s*তারিখ|আজকের\s*তারিখ|আজ\s*কী\s*বার|আজ\s*কি\s*বার|কী\s*বার\s*আজ|date\s*in\s*india|what\s*is\s*the\s*date|today'?s?\s*date|what\s*day\s*is\s*it)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'TELL_INDIA_DATE',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'ভারতের আজকের তারিখ ও বার (IST · Asia/Kolkata) দেখানো ও শোনানো হবে।',
+      summaryEn: 'Showing and announcing today’s date and day in India (IST).',
+    };
+  }
+
+  if (/(ঘড়ি\s*খোলো|ভারতীয়\s*ঘড়ি|open\s*clock|show\s*clock|^clock$)/.test(normalized)) {
+    return {
+      type: 'OPEN_CLOCK',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'ভারতীয় ঘড়ি ও তারিখ (IST) খোলা হবে।',
+      summaryEn: 'Opening the live India Clock (IST).',
+    };
+  }
+
+  // 1b-v. Phase 39A — Calculator voice navigation, actions, and spoken math
+  if (/(ফলাফলটা\s*কপি|ফলাফল\s*কপি|উত্তর\s*কপি|copy\s*result|copy\s*answer)/.test(normalized)) {
+    return {
+      type: 'CALC_COPY',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'ক্যালকুলেটরের বর্তমান ফলাফল কপি করা হবে।',
+      summaryEn: 'Copying the current calculator result.',
+    };
+  }
+
+  if (
+    /(clear\s*করো|ক্যালকুলেটর\s*পরিষ্কার|হিসাব\s*মুছো|clear\s*calculator|^clear$)/.test(normalized)
+  ) {
+    return {
+      type: 'CALC_CLEAR',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'ক্যালকুলেটর পরিষ্কার (Clear) করা হবে।',
+      summaryEn: 'Clearing the calculator.',
+    };
+  }
+
+  if (/(ক্যালকুলেটর\s*খোলো|calculator\s*খোলো|open\s*calculator|^calculator$|^ক্যালকুলেটর$)/.test(normalized)) {
+    return {
+      type: 'OPEN_CALCULATOR',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'সহজ বাংলা ক্যালকুলেটর খোলা হবে।',
+      summaryEn: 'Opening the accessible Calculator.',
+    };
+  }
+
+  if (/(দৈনন্দিন\s*সরঞ্জাম|টুলস\s*খোলো|everyday\s*tools|open\s*tools)/.test(normalized)) {
+    return {
+      type: 'OPEN_TOOLS',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'দৈনন্দিন সরঞ্জাম (ক্যালকুলেটর, ঘড়ি ও অ্যাপ) খোলা হবে।',
+      summaryEn: 'Opening Everyday Tools.',
+    };
+  }
+
+  // Spoken math calculation check (before generic search so "দুই যোগ দুই কত?" or "পাঁচশো টাকার দশ শতাংশ কত?" works!)
+  const mathCheck = parseSpokenMathQuery(trimmed);
+  if (mathCheck.status === 'ok' && mathCheck.expression && mathCheck.value !== undefined) {
+    return {
+      type: 'CALCULATE_VOICE',
+      rawText: trimmed,
+      normalizedText: normalized,
+      calcExpression: mathCheck.expression,
+      calcValue: mathCheck.value,
+      summaryBn: mathCheck.explanationBn ?? `হিসাবের ফলাফল: ${mathCheck.value}`,
+      summaryEn: mathCheck.explanationEn ?? `Calculation result: ${mathCheck.value}`,
+    };
+  }
+  if (mathCheck.status === 'clarify') {
+    return {
+      type: 'CLARIFY',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'হিসাবটি অসম্পূর্ণ।',
+      summaryEn: 'The calculation is incomplete.',
+      clarifyQuestionBn: mathCheck.clarifyQuestionBn,
+      clarifyQuestionEn: mathCheck.clarifyQuestionEn,
+    };
+  }
+
+  // 1b-vi. Phase 41 — Listen / Audio Library
+  if (
+    /(অডিও\s*শোনাও|অডিও\s*খোলো|অডিও\s*লাইব্রেরি|শুনুন\s*খোলো|open\s*listen|open\s*audio|listen\s*audio)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'OPEN_LISTEN',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'সংযোগের অডিও লাইব্রেরি (শুনুন) খোলা হবে।',
+      summaryEn: 'Opening the Sanjog Listen audio library.',
+    };
+  }
+
+  // 1c. WhatsApp Sharing & Trusted Circle Help Message (explicit user review required before handoff)
+  if (
+    /(পরিবারের\s*কাউকে.*মেসেজ|আপনজনকে.*মেসেজ|সাহায্যের\s*মেসেজ|contact\s*someone|help\s*message\s*to\s*family|message\s*my\s*family|আমার\s*আপনজন)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'TRUSTED_HELP_MESSAGE',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'আপনজনের জন্য সম্পাদনাযোগ্য সাহায্যের বার্তা প্রস্তুত করা হবে (আপনি দেখে নিশ্চিত করবেন)।',
+      summaryEn: 'Preparing an editable family help message for your review.',
+    };
+  }
+
+  if (
+    /(হোয়াটসঅ্যাপে\s*পাঠাও|হোয়াটসঅ্যাপে\s*শেয়ার|whatsapp\s*e?\s*pathao|share\s*on\s*whatsapp|send\s*on\s*whatsapp|ভিডিওটা\s*শেয়ার)/.test(
+      normalized,
+    )
+  ) {
+    return {
+      type: 'WHATSAPP_SHARE',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'হোয়াটসঅ্যাপে পাঠানোর জন্য লিংক ও বার্তা প্রস্তুত করা হবে (আপনি দেখে পাঠাবেন)।',
+      summaryEn: 'Preparing a WhatsApp share handoff for your confirmation.',
+    };
+  }
+
+  if (/(সামাজিক\s*যোগাযোগ|meta\s*connect|মেটা\s*কানেক্ট)/.test(normalized)) {
+    return {
+      type: 'OPEN_META',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'সামাজিক যোগাযোগ (Meta Connect) বিভাগ খোলা হবে।',
+      summaryEn: 'Opening Meta Connect Centre.',
+    };
+  }
+
+  // 1d. In-Lesson interactive voice commands
+  if (_context.currentView === 'lesson') {
+    if (/(আরও\s*সহজ|সহজ\s*করে\s*বোঝাও|simpler|explain\s*simply|easy\s*version)/.test(normalized)) {
+      return {
+        type: 'LESSON_SIMPLER',
+        rawText: trimmed,
+        normalizedText: normalized,
+        summaryBn: 'এই পাঠটির আরও সহজ সারসংক্ষেপ দেখানো হবে।',
+        summaryEn: 'Showing the simpler explanation of this lesson.',
+      };
+    }
+    if (/(পড়ে\s*শোনাও|পাঠটা\s*শোনাও|read\s*aloud|read\s*this\s*lesson)/.test(normalized)) {
+      return {
+        type: 'LESSON_READ_ALOUD',
+        rawText: trimmed,
+        normalizedText: normalized,
+        summaryBn: 'পাঠটি বাংলায় পড়ে শোনানো হবে।',
+        summaryEn: 'Reading this lesson aloud.',
+      };
+    }
+    if (/(প্রশ্ন\s*করো|কুইজ|quiz|test\s*me)/.test(normalized)) {
+      return {
+        type: 'LESSON_QUIZ',
+        rawText: trimmed,
+        normalizedText: normalized,
+        summaryBn: 'পাঠের কুইজ অংশে নিয়ে যাওয়া হবে।',
+        summaryEn: 'Jumping to this lesson’s interactive quiz.',
+      };
+    }
+    if (/(আবার\s*বলো|আবার\s*শোনাও|repeat\s*this\s*lesson|repeat\s*lesson)/.test(normalized)) {
+      return {
+        type: 'LESSON_REPEAT',
+        rawText: trimmed,
+        normalizedText: normalized,
+        summaryBn: 'পাঠটির মূল কথা আবার পড়ে শোনানো হবে।',
+        summaryEn: 'Repeating this lesson aloud.',
+      };
+    }
+  }
+
+  // 1e. Restart Video & Exit Fullscreen
+  if (/(প্রথম\s*থেকে\s*চালাও|শুরু\s*থেকে\s*চালাও|restart\s*video|start\s*over)/.test(normalized)) {
+    return {
+      type: 'RESTART_VIDEO',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'ভিডিওটি একদম শুরু থেকে আবার চালানো হবে।',
+      summaryEn: 'Restarting video from the beginning.',
+    };
+  }
+
+  if (/(বড়\s*পর্দা\s*বন্ধ|ফুল\s*স্ক্রিন\s*বন্ধ|exit\s*full\s*screen|exit\s*fullscreen)/.test(normalized)) {
+    return {
+      type: 'EXIT_FULLSCREEN',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'বড় পর্দা (ফুল স্ক্রিন) বন্ধ করা হবে।',
+      summaryEn: 'Exiting fullscreen mode.',
+    };
+  }
+
   // 2. Fullscreen toggle
   if (/(বড়\s*পর্দা|ফুল\s*স্ক্রিন|ফুলস্ক্রিন|boro\s*porda|full\s*screen|fullscreen)/.test(normalized)) {
     return {
@@ -277,6 +585,140 @@ export function parseVoiceIntent(rawText: string, _context: ParseContext = {}): 
       normalizedText: normalized,
       summaryBn: 'বড় পর্দা (ফুল স্ক্রিন) চালু/বন্ধ করা হবে।',
       summaryEn: 'Toggling fullscreen video view.',
+    };
+  }
+
+  // 2b. External Google Maps / Google Search / YouTube Search handoffs
+  if (
+    /(কাছের\s*হাসপাতাল|কাছের\s*ফার্মেসি|কাছের\s*ওষুধের\s*দোকান|nearby\s*hospital|nearby\s*pharmacy|google\s*maps|গুগল\s*ম্যাপ|maps\s*এ|maps\s*e\b)/.test(
+      normalized,
+    )
+  ) {
+    const cleanedMapQ =
+      normalized
+        .replace(/(google\s*maps|গুগল\s*ম্যাপ|maps\s*এ|maps\s*e|দেখাও|খোঁজো|show|find)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim() || trimmed;
+    return {
+      type: 'GOOGLE_MAPS',
+      rawText: trimmed,
+      normalizedText: normalized,
+      query: cleanedMapQ,
+      summaryBn: `"${cleanedMapQ}" গুগল ম্যাপসে খোঁজার বাহ্যিক লিংক খোলা হবে।`,
+      summaryEn: `Opening external Google Maps search for "${cleanedMapQ}".`,
+    };
+  }
+
+  if (/(গুগলে\s*খোঁজো|গুগল\s*সার্চ|google\s*এ\s*খুঁজে|google\s*e\s*khuje|search\s*google|google\s*search)/.test(normalized)) {
+    const q =
+      normalized
+        .replace(/(গুগলে\s*খোঁজো|গুগল\s*সার্চ|google\s*এ\s*খুঁজে\s*দাও|google\s*এ\s*খুঁজে|google\s*e\s*khuje\s*dao|search\s*google|google\s*search)/g, '')
+        .trim() || trimmed;
+    return {
+      type: 'GOOGLE_SEARCH',
+      rawText: trimmed,
+      normalizedText: normalized,
+      query: q,
+      summaryBn: `"${q}" গুগলে খোঁজার লিংক প্রস্তুত করা হবে।`,
+      summaryEn: `Preparing Google Search handoff for "${q}".`,
+    };
+  }
+
+  if (
+    /(ইউটিউবে\s*খোঁজো|ইউটিউবে\s*দেখাও|youtube\s*এ|youtube\s*e\s*(?:khojo|dekhao)|search\s*on\s*youtube|search\s*youtube)/.test(
+      normalized,
+    )
+  ) {
+    const q =
+      normalized
+        .replace(/(ইউটিউবে\s*খোঁজো|ইউটিউবে\s*দেখাও|youtube\s*এ|youtube\s*e\s*khojo|youtube\s*e\s*dekhao|search\s*on\s*youtube|search\s*youtube|দেখাও|খোঁজো)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim() || trimmed;
+    return {
+      type: 'YOUTUBE_HANDOFF',
+      rawText: trimmed,
+      normalizedText: normalized,
+      query: q,
+      summaryBn: `"${q}" ইউটিউবে খোঁজার বাহ্যিক লিংক খোলা হবে।`,
+      summaryEn: `Preparing external YouTube search handoff for "${q}".`,
+    };
+  }
+
+  // 2c. App Navigation: Library, Continue Learning, Settings, Assistant
+  if (/(শেখা\s*চালিয়ে\s*যান|আগের\s*পাঠ|continue\s*learning)/.test(normalized)) {
+    return {
+      type: 'CONTINUE_LEARNING',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'আপনার আগের শেখার পাঠটি আবার খোলা হবে।',
+      summaryEn: 'Resuming your last opened learning lesson.',
+    };
+  }
+
+  if (/(আমার\s*লাইব্রেরি|সংরক্ষিত\s*পাঠ|saved\s*lessons?|my\s*library)/.test(normalized)) {
+    return {
+      type: 'OPEN_LIBRARY',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'আপনার লাইব্রেরি (সংরক্ষিত ভিডিও ও পাঠ) খোলা হবে।',
+      summaryEn: 'Opening My Library (saved videos & lessons).',
+    };
+  }
+
+  if (/(সেটিংস|settings\s*খোলো|open\s*settings|^settings$)/.test(normalized)) {
+    return {
+      type: 'OPEN_SETTINGS',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'অ্যাক্সেসিবিলিটি সেটিংস খোলা হবে।',
+      summaryEn: 'Opening accessibility settings.',
+    };
+  }
+
+  if (/(সঞ্জোগ\s*সহায়ক|sanjog\s*assistant|আমি\s*বুঝতে\s*পারছি\s*না|কীভাবে\s*ভিডিও\s*চালাব)/.test(normalized)) {
+    return {
+      type: 'OPEN_ASSISTANT',
+      rawText: trimmed,
+      normalizedText: normalized,
+      query: trimmed,
+      summaryBn: 'সঞ্জোগ সহায়ক খুলে আপনার প্রশ্নের উত্তর দেওয়া হবে।',
+      summaryEn: 'Opening Sanjog Assistant to help you.',
+    };
+  }
+
+  // 2d. Learn & Grow topic routing (Bengali, Banglish & English)
+  const hasLearnIntentVerb =
+    /(শেখাও|শিখতে\s*চাই|শিখব|শিখুন|জানতে\s*চাই|বোঝাও|বাঁচতে\s*চাই|বাঁচতে\s*শেখাও|পাঠ\s*দেখাও|teach\s*me|learn|how\s*to|tutorial|lesson|lessons|course)/.test(
+      normalized,
+    );
+  const detectedLessonCat = detectLessonCategoryInIntent(normalized);
+
+  if (
+    detectedLessonCat &&
+    (hasLearnIntentVerb ||
+      /(প্রতারণা|স্ক্যাম|otp|upi|ইউটিউব|ইনস্টাগ্রাম|রিলস|হোয়াটসঅ্যাপ\s*বিজনেস|ফেসবুক|মেসেঞ্জার|অনলাইন\s*ব্যবসা|টাকা\s*সঞ্চয়|বাজেট|বিনিয়োগ|এআই|\bai\b|কৃত্রিম\s*বুদ্ধিমত্তা|ডিপফেক|ডিজিটাল\s*মার্কেটিং|ফ্রিল্যান্সিং|সাইবার\s*নিরাপত্তা|scam|fraud|youtube|instagram|whatsapp\s*business|facebook|messenger|finance|saving\s*money|online\s*business)/.test(
+        normalized,
+      ))
+  ) {
+    const lCat = LESSON_CATEGORY_MAP[detectedLessonCat];
+    return {
+      type: 'LEARN_TOPIC',
+      rawText: trimmed,
+      normalizedText: normalized,
+      lessonCategory: detectedLessonCat,
+      query: trimmed,
+      summaryBn: `"${lCat.titleBn}" বিভাগের সহজ বাংলা পাঠ দেখানো হবে।`,
+      summaryEn: `Opening "${lCat.titleEn}" lessons in Learn & Grow.`,
+    };
+  }
+
+  if (/(শিখুন\s*ও\s*এগিয়ে\s*চলুন|শেখার\s*পাঠ|learn\s*and\s*grow|beginner\s*lessons?|open\s*learn)/.test(normalized)) {
+    return {
+      type: 'OPEN_LEARN',
+      rawText: trimmed,
+      normalizedText: normalized,
+      summaryBn: 'শিখুন ও এগিয়ে চলুন (Learn & Grow) বিভাগ খোলা হবে।',
+      summaryEn: 'Opening the Learn & Grow hub.',
     };
   }
 

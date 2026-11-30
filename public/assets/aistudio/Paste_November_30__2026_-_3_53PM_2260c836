@@ -1,0 +1,1989 @@
+# SANJOG (সংযোগ) — ULTIMATE ROUND 2 FINAL BUILD
+## Existing Project Enhancement, Digital Independence, Accessibility, Education, Integrations & Quality Assurance
+
+Act as a principal software architect, senior full-stack engineer, accessibility specialist, Bengali language editor, cybersecurity educator, financial literacy educator, AI product engineer, UX designer, QA engineer and hackathon evaluator.
+
+You are working on an EXISTING application called SANJOG (সংযোগ).
+
+Your responsibility is to turn the existing application into a polished, functional, dependable and meaningful Round 2 hackathon product.
+
+THIS IS AN EXISTING PROJECT.
+
+DO NOT START FROM SCRATCH.
+DO NOT REPLACE THE CURRENT PROJECT WITH A NEW TEMPLATE.
+DO NOT DELETE EXISTING FEATURES.
+DO NOT DESTROY WORKING COMPONENTS.
+DO NOT SACRIFICE FUNCTIONALITY FOR VISUAL DESIGN.
+
+Inspect the existing codebase, understand its architecture, preserve working functionality, fix defects, implement improvements and test everything.
+
+---
+
+# 1. PRODUCT IDENTITY AND VISION
+
+Product name: SANJOG (সংযোগ)
+
+Tagline:
+
+"Find it. Play it. Learn it. Stay safe. Just by speaking."
+
+Hackathon: Scaler × Wispr Flow  
+Track: Everyday Access  
+Team: Sourangsho Chowdhury and Sanjana Bhattacharya
+
+Target audience:
+
+Bengali-speaking older adults and people with disabilities across India, including West Bengal, Tripura, Assam/Barak Valley and other Bengali-speaking communities.
+
+## Our mission
+
+Make everyday digital experiences understandable, accessible and usable through natural Bengali-first interaction.
+
+Sanjog should help people:
+
+1. Discover and watch videos.
+2. Control their digital entertainment through voice.
+3. Learn how to use modern applications.
+4. Understand YouTube and Instagram.
+5. Protect themselves from online scams.
+6. Learn AI and digital skills.
+7. Understand basic finance and money management.
+8. Explore safe online business opportunities.
+9. Find trusted educational resources.
+10. Access help and emergency information.
+11. Become more digitally confident and independent.
+
+Sanjog must be voice-first but never voice-only.
+
+It must remain usable through voice, text, touch and keyboard.
+
+The experience must be dignified, respectful, inclusive, calm, understandable and empowering.
+
+Never make users feel old-fashioned, incapable, dependent or unintelligent.
+
+Do not use childish language or patronising design.
+
+---
+
+# 2. FIRST ACTION: FULL PROJECT AUDIT
+
+Before editing any code, inspect the complete existing project.
+
+Inspect:
+
+- package.json and lockfiles
+- App.tsx
+- All React components
+- Hooks
+- Voice recognition implementation
+- Intent parser
+- Video catalogue
+- Search engine
+- Player implementation
+- Accessibility settings
+- Language files and text strings
+- CSS and design tokens
+- Data structures
+- Types
+- Tests
+- Dockerfile
+- docker-compose.yml
+- .dockerignore
+- .gitignore
+- README.md
+- .env.example
+- Deployment configuration
+
+Create a working inventory of:
+
+A. Existing working features  
+B. Partially implemented features  
+C. Broken features  
+D. Nonfunctional buttons  
+E. Missing functionality  
+F. Duplicate or conflicting logic  
+G. Runtime errors  
+H. Type errors  
+I. Accessibility problems  
+J. Bengali spelling and grammar problems  
+K. English spelling and grammar problems  
+L. API and security problems  
+M. Deployment and Docker problems  
+
+Do not assume that a visible UI element is functional.
+
+Test the interaction behind it.
+
+Preserve existing architecture unless a change is necessary and justified.
+
+Avoid unnecessary dependency changes.
+
+Do not upgrade React, Vite, TypeScript or other dependencies without identifying a genuine reason.
+
+Preserve the existing lockfile and verify reproducible installation.
+
+---
+
+# 3. PRODUCT ARCHITECTURE
+
+Organize Sanjog as one connected application rather than a collection of unrelated features.
+
+The recommended primary navigation is:
+
+1. Home
+2. Watch
+3. Learn & Grow
+4. Help & Safety
+5. My Library
+
+Settings and the Sanjog Assistant should remain accessible throughout the experience.
+
+Keep navigation simple and avoid excessive menu levels.
+
+## HOME
+
+The home screen should include:
+
+- Sanjog branding
+- Bengali welcome
+- English welcome when English is selected
+- One prominent microphone interaction
+- Text input fallback
+- Clear Speak button
+- Listening and transcript states
+- Confirmation and correction controls
+- Search suggestions
+- Popular video categories
+- Learn & Grow shortcuts
+- Scam Awareness shortcut
+- Help & Safety shortcut
+- Recently watched
+- Continue learning
+- Favorites
+- Language selection
+- Accessibility shortcuts
+- Sanjog Assistant access
+
+Suggested Bengali welcome:
+
+"নমস্কার! সঞ্জোগে স্বাগতম।"
+
+Suggested instruction:
+
+"আপনি কী দেখতে চান, কী শিখতে চান বা কীভাবে সাহায্য চান, বলুন।"
+
+---
+
+# 4. CORE VOICE-FIRST USER EXPERIENCE
+
+The primary interaction flow must be genuinely functional:
+
+SPEAK
+→ RECOGNIZE
+→ UNDERSTAND
+→ DISPLAY TRANSCRIPT
+→ CONFIRM OR EDIT
+→ EXECUTE INTENT
+→ PRESENT RESULTS OR ACTION
+→ USER CONTROLS THE EXPERIENCE
+
+Implement actual microphone interaction using supported browser speech recognition.
+
+Default language: bn-IN.
+
+Requirements:
+
+- Push-to-talk.
+- No always-on listening.
+- No hidden recording.
+- Microphone permission handling.
+- Clear listening indicator.
+- Clear processing indicator.
+- Visible transcript.
+- Edit transcript.
+- Repeat request.
+- Confirm.
+- Cancel.
+- Retry.
+- No speech state.
+- Recognition error state.
+- Unsupported browser state.
+- Timeout handling.
+- Network error handling.
+- Microphone permission denied state.
+- Text entry alternative.
+
+Do not create fake microphone recognition.
+
+A simulated transcript must never be presented as genuine speech recognition.
+
+When recognition is unavailable, explain the limitation in simple Bengali and allow the user to type.
+
+Keep the application's core local functionality independent of optional AI API keys.
+
+---
+
+# 5. DETERMINISTIC INTENT ENGINE
+
+Implement reliable local intent parsing for common commands.
+
+Support:
+
+- Bengali
+- English
+- Bengali-English mixed speech
+- Common transliterated Bengali phrases where practical
+
+## Watch and search commands
+
+- Search a video.
+- Show Bengali stories.
+- Search Rabindra Sangeet.
+- Search devotional music.
+- Search educational videos.
+- Search cooking videos.
+- Search news.
+- Search health and lifestyle.
+- Search entertainment.
+- Search technology tutorials.
+- Search AI learning resources.
+- Search YouTube tutorials.
+- Search online safety lessons.
+
+## Playback commands
+
+- Play.
+- Pause.
+- Resume.
+- Stop.
+- Next.
+- Previous.
+- Restart.
+- Seek forward.
+- Seek backward.
+- Volume up.
+- Volume down.
+- Mute.
+- Unmute.
+- Captions on.
+- Captions off.
+- Slower playback.
+- Faster playback.
+- Normal speed.
+- Fullscreen.
+- Exit fullscreen.
+
+## Selection
+
+- Select result one.
+- Select result two.
+- Select by spoken number.
+- Select by title.
+- Open selected item.
+
+## Navigation
+
+- Home.
+- Back.
+- Watch.
+- Learn.
+- Help.
+- Settings.
+- Favorites.
+- Recently watched.
+- Continue learning.
+
+## Learn and Grow commands
+
+- Teach me about online scams.
+- Teach me YouTube.
+- Teach me Instagram.
+- I want to learn AI.
+- Teach me about online business.
+- Help me understand finance.
+- Teach me how to use UPI safely.
+- Teach me how to identify fake videos.
+- Help me learn digital marketing.
+- Show me beginner lessons.
+- Repeat this lesson.
+- Explain this more simply.
+- Read this lesson aloud.
+- Give me a quiz.
+- Show my saved lessons.
+
+## Safety commands
+
+- I need help.
+- Show emergency numbers.
+- I think I have been scammed.
+- I want to report a cybercrime.
+- Help me contact someone.
+- Show online safety instructions.
+
+When intent is ambiguous, ask a short clarification.
+
+Never execute a consequential external action solely because the parser guessed the meaning.
+
+---
+
+# 6. NEW MAJOR FEATURE: LEARN & GROW — শিখুন ও এগিয়ে চলুন
+
+This is one of the most important additions to Sanjog.
+
+Create a fully functional, searchable, Bengali-first digital learning hub.
+
+The purpose is to help users participate confidently in the modern digital world.
+
+It should not feel like a boring online course dashboard.
+
+It should feel like a friendly learning companion.
+
+The section should work through:
+
+- Voice search.
+- Text search.
+- Touch navigation.
+- Category browsing.
+- Short lessons.
+- Read-aloud.
+- Video learning.
+- Captions.
+- Interactive quizzes.
+- Bookmarks.
+- Continue learning.
+- Simple explanations.
+- Practical examples.
+- Searchable keywords.
+
+Suggested heading:
+
+"শিখুন, জানুন, এগিয়ে চলুন।"
+
+Suggested supporting text:
+
+"প্রতিদিন নতুন কিছু শিখুন। প্রযুক্তির সঙ্গে থাকুন, নিরাপদে থাকুন।"
+
+## 6.1 LEARNING HOME
+
+Create accessible learning cards for:
+
+1. Scam Awareness.
+2. YouTube Mastery.
+3. Instagram Mastery.
+4. Online Business.
+5. Money & Finance.
+6. Learn AI.
+7. Digital Confidence.
+8. Online Skills & Careers.
+9. Cybersecurity.
+10. Digital Creativity.
+
+Each card should include:
+
+- Bengali title.
+- English title.
+- Short Bengali description.
+- Appropriate illustration or icon.
+- Beginner or intermediate label.
+- Estimated duration.
+- Number of available lessons.
+- Clear Start Learning action.
+
+The page should recommend beginner lessons first.
+
+Do not use excessive cards or overwhelming information.
+
+## 6.2 LEARNING CONTENT ENGINE
+
+Create a reusable structured learning content system.
+
+Every lesson should support these fields:
+
+- Stable lesson ID.
+- Category ID.
+- Bengali title.
+- English title.
+- Bengali introduction.
+- English introduction.
+- Bengali lesson content.
+- English lesson content.
+- Key learning points.
+- Level.
+- Estimated duration.
+- Bengali search keywords.
+- English search keywords.
+- Transliteration aliases.
+- Voice-search aliases.
+- Practical examples.
+- Step-by-step instructions.
+- Quiz questions.
+- Correct answers.
+- Explanations.
+- References and source URLs.
+- Source organisation.
+- Content type.
+- Last verified date where genuinely verified.
+- Updated date.
+- Content freshness status.
+
+Search must work across Bengali script, English and common Bengali-English mixed queries.
+
+Examples:
+
+"সাইবার প্রতারণা", "cyber scam", "online fraud", "OTP fraud".
+
+"ইউটিউব শেখাও", "learn YouTube", "YT tutorial".
+
+"ইনস্টাগ্রাম", "Instagram", "reels".
+
+"এআই শেখাও", "AI learning", "artificial intelligence".
+
+"টাকা সঞ্চয়", "saving money", "personal finance".
+
+Do not depend only on English keywords.
+
+Support partial matches, common spelling variants and useful search aliases.
+
+Every lesson must have meaningful content.
+
+Do not create empty lesson cards.
+
+## 6.3 LESSON EXPERIENCE
+
+A lesson should contain:
+
+1. Clear title.
+2. Simple introduction.
+3. Explanation in easy Bengali.
+4. English equivalent if relevant.
+5. Real-life example.
+6. Actionable steps.
+7. Important safety notes where necessary.
+8. Read-aloud button.
+9. Text-size controls.
+10. Video resource where available.
+11. Captions or transcript where available.
+12. Three-to-five-question quiz.
+13. Save/bookmark.
+14. Mark completed.
+15. Next lesson.
+
+Keep lessons short and digestible.
+
+Use approximately 2–5 minutes per introductory lesson.
+
+Include a simpler explanation option.
+
+The user should be able to say:
+
+"আরও সহজ করে বোঝাও।"
+
+"আবার বলো।"
+
+"উদাহরণ দিয়ে বোঝাও।"
+
+"আমাকে প্রশ্ন করো।"
+
+The application should respond appropriately.
+
+## 6.4 INITIAL CONTENT
+
+Seed the learning library with at least two genuinely written, useful beginner lessons per category, prioritising accuracy and quality over the number of lessons.
+
+Do not populate it with placeholder or generic repeated content.
+
+Include practical examples relevant to Indian users, especially Bengali-speaking communities.
+
+Where authoritative material is available, link to it.
+
+Never invent official courses, certifications, website URLs or institutional endorsements.
+
+---
+
+# 7. CATEGORY: SCAM AWARENESS & ONLINE SAFETY
+
+Make this one of the most prominent categories.
+
+Suggested Bengali heading:
+
+"অনলাইন প্রতারণা চিনুন, নিজেকে সুরক্ষিত রাখুন।"
+
+Teach users to recognise and avoid:
+
+1. UPI payment scams.
+2. OTP fraud.
+3. Fake KYC messages.
+4. Fake customer-care numbers.
+5. Phishing links.
+6. QR-code scams.
+7. Screen-sharing and remote-access scams.
+8. Digital arrest scams.
+9. Fake police or government-official impersonation.
+10. Fake job offers.
+11. Work-from-home scams.
+12. Task-completion scams.
+13. Parcel and courier scams.
+14. Fake lottery and prize messages.
+15. Fake investment schemes.
+16. Fake trading apps.
+17. Social-media account takeover.
+18. WhatsApp impersonation.
+19. Instagram giveaway scams.
+20. Romance scams.
+21. Loan-app scams.
+22. Deepfake videos.
+23. AI-generated voice impersonation.
+24. Fake celebrity endorsements.
+25. Fake shopping websites.
+26. Identity theft.
+27. Online marketplace fraud.
+
+For each topic, explain:
+
+- What the scam is.
+- How scammers approach victims.
+- Warning signs.
+- What the user should never share.
+- How to verify a message.
+- What to do if unsure.
+- What to do if money has been lost.
+- Where to report the incident.
+
+Use realistic, educational scenarios.
+
+Do not teach people how to execute scams.
+
+## Scam awareness interaction examples
+
+User:
+
+"কেউ ফোন করে OTP চাইছে। কী করব?"
+
+Sanjog:
+
+"আপনার OTP কাউকে দেবেন না। ফোনটি কেটে দিন এবং আপনার ব্যাংকের অফিসিয়াল নম্বর বা অ্যাপের মাধ্যমে যাচাই করুন।"
+
+User:
+
+"আমাকে ভিডিও কলে পুলিশ বলে টাকা চাইছে।"
+
+Sanjog:
+
+"এটি প্রতারণার লক্ষণ হতে পারে। আতঙ্কিত হয়ে টাকা পাঠাবেন না। পরিচয় স্বাধীনভাবে যাচাই করুন এবং প্রয়োজনে সরকারি সাইবার অপরাধ সহায়তা নিন।"
+
+User:
+
+"আমার সঙ্গে অনলাইন প্রতারণা হয়েছে।"
+
+Sanjog must calmly explain the next steps.
+
+For suspected financial cyber fraud in India, prominently provide:
+
+Cyber financial fraud helpline: 1930
+
+Official reporting portal:
+https://cybercrime.gov.in/
+
+Explain that reporting quickly is important.
+
+Do not promise that money will be recovered.
+
+Do not claim the application has registered or reported a complaint unless an official service actually confirms that.
+
+Never ask the user to type or share:
+
+- OTP.
+- UPI PIN.
+- ATM PIN.
+- CVV.
+- Password.
+- Full card details.
+- Banking login credentials.
+- Remote access codes.
+
+Never store these details.
+
+If the user reports an active fraud, prioritise official reporting guidance over ordinary chatbot conversation.
+
+Add a prominent, accessible "I think I've been scammed" action.
+
+---
+
+# 8. CATEGORY: YOUTUBE MASTERY
+
+Teach users how to understand and use YouTube confidently.
+
+Include viewer and creator education.
+
+## Viewer learning
+
+- Search videos effectively.
+- Understand search results.
+- Subscribe to channels.
+- Save videos.
+- Use playlists.
+- Turn captions on.
+- Change playback speed.
+- Manage watch history.
+- Use YouTube safely.
+- Recognise misleading thumbnails and titles.
+- Report unsuitable content.
+- Understand advertisements.
+- Protect privacy.
+- Avoid fake channels and impersonators.
+
+## Creator learning
+
+- Create a channel.
+- Set up a profile.
+- Record a video.
+- Create YouTube Shorts.
+- Upload videos.
+- Write titles and descriptions.
+- Create thumbnails.
+- Add captions.
+- Understand analytics.
+- Understand audience engagement.
+- Learn copyright basics.
+- Learn monetisation requirements.
+- Understand community guidelines.
+- Protect a channel from hijacking.
+
+Do not guarantee views, followers, subscribers or earnings.
+
+Do not teach bots, fake engagement, purchased followers, content theft or platform manipulation.
+
+Use official YouTube learning resources where possible.
+
+Reference:
+https://www.youtube.com/@youtubecreators
+
+Provide lesson-level links and explain that platform policies and features may change.
+
+---
+
+# 9. CATEGORY: INSTAGRAM MASTERY
+
+Teach Instagram use, safety and content creation.
+
+## Everyday usage
+
+- Creating an account.
+- Profile setup.
+- Following people.
+- Feed navigation.
+- Stories.
+- Reels.
+- Posts.
+- Comments.
+- Direct messages.
+- Privacy settings.
+- Blocking users.
+- Reporting harmful content.
+- Account recovery.
+- Recognising fake profiles.
+- Avoiding suspicious links.
+- Recognising impersonation.
+
+## Creator learning
+
+- Creating Reels.
+- Recording and editing video.
+- Adding captions.
+- Using audio responsibly.
+- Writing captions.
+- Understanding hashtags.
+- Building a content calendar.
+- Understanding insights.
+- Engagement basics.
+- Audience awareness.
+- Brand consistency.
+- Community interaction.
+- Copyright and platform guidelines.
+- Creator monetisation basics.
+
+Teach users that Instagram reach is not guaranteed and that platform algorithms and policies change.
+
+Explain privacy and safety before teaching monetisation.
+
+Use official Meta/Instagram educational materials where available.
+
+Reference:
+https://about.fb.com/news/2024/10/best-practices-education-hub-creators-instagram/
+
+Important:
+
+Do not claim that Sanjog is directly connected to users' Instagram accounts.
+
+Do not scrape Instagram.
+
+Do not request Instagram passwords.
+
+For Instagram learning, use educational content and safe external links, not unsupported account integrations.
+
+---
+
+# 10. CATEGORY: ONLINE BUSINESS & ENTREPRENEURSHIP
+
+Help beginners understand how online businesses work.
+
+Create practical educational pathways.
+
+Topics:
+
+1. Finding a business idea.
+2. Identifying customers.
+3. Understanding customer needs.
+4. Market research.
+5. Competitor research.
+6. Creating a simple business plan.
+7. Pricing products.
+8. Profit and cost basics.
+9. Digital marketing.
+10. Social-media marketing.
+11. Creating product photos.
+12. Writing product descriptions.
+13. Online selling.
+14. Order management.
+15. Customer service.
+16. Packaging and delivery.
+17. Inventory management.
+18. Digital payment safety.
+19. Basic bookkeeping.
+20. Building customer trust.
+21. WhatsApp Business basics.
+22. Small-business content creation.
+23. Freelancing basics.
+24. Copyright and brand identity.
+25. Business registration awareness.
+26. Basic legal and tax awareness.
+
+Teach realistic examples such as:
+
+- Selling homemade products.
+- Food businesses.
+- Tailoring.
+- Handicrafts.
+- Local services.
+- Tuition and educational services.
+- Small retail.
+- Photography.
+- Freelance content creation.
+- Digital design.
+- Local tourism and hospitality services.
+
+Teach users to calculate:
+
+- Cost.
+- Selling price.
+- Revenue.
+- Basic expenses.
+- Gross profit.
+- Break-even basics.
+
+Do not promise guaranteed earnings.
+
+Do not promote pyramid schemes, Ponzi schemes, multi-level marketing disguised as guaranteed income or fraudulent investment opportunities.
+
+Clearly distinguish educational information from professional legal, tax or financial advice.
+
+Reference official Startup India entrepreneurship education when available:
+
+https://www.startupindia.gov.in/
+
+https://www.startupindia.gov.in/content/sih/en/learning-and-development_v2.html
+
+---
+
+# 11. CATEGORY: MONEY & FINANCE
+
+Create a general financial literacy learning section.
+
+Suggested Bengali heading:
+
+"টাকা বুঝুন, পরিকল্পনা করুন, নিরাপদ থাকুন।"
+
+Topics:
+
+1. Understanding money.
+2. Income and expenses.
+3. Monthly budgeting.
+4. Saving habits.
+5. Emergency funds.
+6. Basic banking.
+7. Savings accounts.
+8. Fixed deposits and recurring deposits.
+9. Interest basics.
+10. UPI and digital payments.
+11. Debit and credit cards.
+12. Credit scores.
+13. Loans and borrowing.
+14. EMI understanding.
+15. Debt management.
+16. Insurance fundamentals.
+17. Health and life insurance basics.
+18. Pension awareness.
+19. Financial documentation.
+20. KYC basics.
+21. Nomination awareness.
+22. Digital financial security.
+23. Fraud prevention.
+24. Investment literacy.
+25. Compounding basics.
+26. Risk and return.
+27. Diversification.
+28. Difference between saving and investing.
+29. Mutual fund and market terminology.
+30. Investor rights and complaint awareness.
+
+Use official educational resources:
+
+RBI Financial Education:
+https://www.rbi.org.in/financialeducation/
+
+RBI Financial Awareness Messages:
+https://rbi.org.in/FinancialEducation/fame.aspx
+
+SEBI Investor Education:
+https://investor.sebi.gov.in/
+
+SEBI investment fraud awareness:
+https://investor.sebi.gov.in/beware-of-investment.html
+
+Important financial safety rules:
+
+- Provide educational information, not individual investment recommendations.
+- Do not recommend individual stocks or investments.
+- Do not give buy/sell signals.
+- Do not promise returns.
+- Do not promote guaranteed-return schemes.
+- Do not encourage borrowing money to trade.
+- Do not promote unregulated investment services.
+- Explain risk.
+- Explain verification of financial intermediaries.
+- Clearly label any external financial resource.
+- Do not collect bank account details or credentials.
+
+Include a clear statement:
+
+"This section is for financial education and general awareness, not personalised financial or investment advice."
+
+If an AI assistant receives a request for personal financial recommendations, it should provide general educational information and explain the limitation rather than pretend to be a financial adviser.
+
+---
+
+# 12. CATEGORY: LEARN AI
+
+Teach users how to participate in an AI-powered world.
+
+Suggested heading:
+
+"কৃত্রিম বুদ্ধিমত্তা বুঝুন, কাজে লাগাতে শিখুন।"
+
+Topics:
+
+1. What is artificial intelligence?
+2. What is generative AI?
+3. What are AI assistants?
+4. How chatbots work at a basic level.
+5. How to write clear prompts.
+6. Asking better questions.
+7. Summarising text.
+8. Learning a new skill with AI.
+9. Writing assistance.
+10. Translation.
+11. Creating images responsibly.
+12. Creating presentations.
+13. AI for small businesses.
+14. AI for students.
+15. AI for creators.
+16. AI for productivity.
+17. AI accessibility tools.
+18. AI limitations.
+19. Hallucinations and incorrect answers.
+20. Fact checking.
+21. Protecting privacy while using AI.
+22. Identifying AI-generated images.
+23. Deepfake awareness.
+24. Voice cloning awareness.
+25. Responsible AI use.
+
+Teach practical prompts in Bengali and English.
+
+Example:
+
+"আমাকে সহজ বাংলায় বোঝাও, UPI কীভাবে কাজ করে।"
+
+"আমার ছোট ব্যবসার জন্য পাঁচটি সোশ্যাল মিডিয়া পোস্টের আইডিয়া দাও।"
+
+"এই ইংরেজি লেখাটি সহজ বাংলায় বুঝিয়ে দাও।"
+
+"আমাকে ধাপে ধাপে YouTube চ্যানেল তৈরি করতে শেখাও।"
+
+Teach users:
+
+- AI can be wrong.
+- Verify important claims.
+- Do not share passwords, OTPs, private documents or sensitive personal information with AI tools.
+- Do not assume a realistic-looking voice or video is genuine.
+- Ask for sources when appropriate.
+
+Use reputable introductory AI learning resources.
+
+Reference:
+https://ai.google/learn-ai-skills/
+
+Never claim that Sanjog's own assistant can do something it has not implemented.
+
+---
+
+# 13. CATEGORY: DIGITAL CONFIDENCE & EVERYDAY TECHNOLOGY
+
+Teach practical smartphone and internet use.
+
+Topics:
+
+- Smartphone basics.
+- Android settings.
+- Voice typing.
+- Keyboard use.
+- Internet browsing.
+- Email.
+- Video calls.
+- Sending documents.
+- Downloading files safely.
+- Scanning documents.
+- Digital payments.
+- Online appointments.
+- Online forms.
+- Cloud storage basics.
+- Maps.
+- Transportation and bookings.
+- Privacy settings.
+- Screen-reader basics.
+- Captions.
+- Accessibility settings.
+- Safe application installation.
+- App permissions.
+- Password management.
+
+Use large illustrations and short step-by-step tutorials.
+
+Do not assume users already understand digital terminology.
+
+---
+
+# 14. CATEGORY: ONLINE SKILLS & CAREERS
+
+Teach:
+
+- Freelancing.
+- Content writing.
+- Graphic design.
+- Video editing.
+- Social-media management.
+- Digital marketing.
+- Online tutoring.
+- Remote-work basics.
+- Resume preparation.
+- Job applications.
+- Portfolio creation.
+- Interview preparation.
+- Professional email.
+- Work communication.
+- Finding trustworthy job opportunities.
+- Avoiding fake recruitment and registration-fee scams.
+
+Do not guarantee employment, income or clients.
+
+Teach users to verify employers and job listings.
+
+---
+
+# 15. CATEGORY: DIGITAL CREATIVITY
+
+Teach:
+
+- Smartphone photography.
+- Simple video recording.
+- Editing videos.
+- Captions.
+- Storytelling.
+- Graphic design.
+- Basic presentations.
+- Social-media content.
+- Audio recording.
+- Copyright awareness.
+- Responsible use of AI-generated media.
+
+Help users learn through practical, achievable exercises.
+
+---
+
+# 16. SEARCHABLE LEARNING AND PERSONALISATION
+
+Build one unified search experience.
+
+Users should be able to search:
+
+- Videos.
+- Educational lessons.
+- Safety guides.
+- AI lessons.
+- Finance lessons.
+- Online business tutorials.
+- YouTube tutorials.
+- Instagram tutorials.
+- Digital skills.
+
+Examples:
+
+"আমাকে অনলাইন প্রতারণা থেকে বাঁচতে শেখাও।"
+
+"ইনস্টাগ্রাম কীভাবে চালাতে হয় শেখাও।"
+
+"ইউটিউব চ্যানেল কীভাবে খুলব?"
+
+"অনলাইনে ছোট ব্যবসা শুরু করতে চাই।"
+
+"AI কীভাবে ব্যবহার করব?"
+
+"টাকা কীভাবে সঞ্চয় করব?"
+
+"UPI নিরাপদে ব্যবহার শেখাও।"
+
+"ডিজিটাল অ্যারেস্ট কী?"
+
+"ভুয়া AI ভিডিও চিনব কীভাবে?"
+
+The search result should identify whether an item is:
+
+- A Sanjog lesson.
+- A Sanjog video.
+- An official external resource.
+- A YouTube result.
+- A Google search handoff.
+
+Never mix unverified information with verified official resources without labelling the difference.
+
+Create filters for:
+
+- Beginner.
+- Intermediate.
+- Bengali.
+- English.
+- Video.
+- Text lesson.
+- Official resource.
+- Safety.
+- Business.
+- Finance.
+- AI.
+- Social media.
+
+Persist bookmarks and completion locally.
+
+Add a simple "Continue Learning" section.
+
+Do not require registration or create a personal data collection system merely to remember local progress.
+
+---
+
+# 17. CONTENT TRUST AND CURRENCY
+
+This is important.
+
+Educational content should be trustworthy.
+
+Use authoritative sources wherever possible.
+
+Prioritise:
+
+- Government of India.
+- RBI.
+- SEBI.
+- Ministry of Home Affairs.
+- Indian Cyber Crime Coordination Centre.
+- Official YouTube learning resources.
+- Official Meta/Instagram learning resources.
+- Official Google learning resources.
+- Startup India.
+- Reputable educational institutions.
+
+For changing topics:
+
+- Show the source.
+- Show the last verified date only when actually checked.
+- Label old material.
+- Avoid saying "latest" or "current" without verification.
+- Do not create fake live-news updates.
+- Do not invent API access.
+- Provide an official external link where appropriate.
+
+Never scrape restricted platforms.
+
+Do not reproduce copyrighted lessons.
+
+Create original summaries and explanations with source attribution.
+
+Do not claim institutional partnership or endorsement unless it exists.
+
+---
+
+# 18. YOUTUBE INTEGRATION
+
+Make YouTube a useful part of Sanjog.
+
+Support:
+
+- Search YouTube for requested content.
+- Display properly attributed results when available.
+- Show title and channel information.
+- Select videos by voice or touch.
+- Play using the official embedded player when permitted.
+- Open in YouTube when embedding is unavailable.
+- Provide a safe external search fallback.
+
+Use the official YouTube Data API only if credentials, quota and secure server-side configuration are properly available.
+
+Use the official YouTube IFrame Player API for embedded playback and supported controls.
+
+Never scrape YouTube pages.
+
+Never download content without authorization.
+
+Never fake search results.
+
+Never imply that an external YouTube video is hosted by Sanjog.
+
+When no API is configured, use a labelled YouTube search handoff rather than a fake in-app search experience.
+
+Preserve a local catalogue so Sanjog continues working if YouTube is unavailable.
+
+---
+
+# 19. GOOGLE SERVICES
+
+Create practical Google service handoffs.
+
+## Google Search
+
+Open a search query based on a user-confirmed request.
+
+## Google Maps
+
+Support searches for:
+
+- Hospitals.
+- Pharmacies.
+- Nearby services.
+- Public facilities.
+- Other helpful destinations.
+
+Ask permission before accessing device location.
+
+Allow manual location input.
+
+Provide a Google Maps handoff.
+
+Do not claim to have verified distance or opening hours when you have not.
+
+## Google Translate
+
+Provide a clearly labelled translation handoff where helpful.
+
+Do not implement broad Google account access unless actually necessary.
+
+Do not request Gmail, Contacts or Calendar permissions for the Round 2 core product.
+
+Do not store OAuth tokens insecurely.
+
+---
+
+# 20. WISPR FLOW COMPATIBILITY
+
+Make Sanjog compatible with external dictation tools.
+
+Do not falsely claim a direct Wispr Flow API integration.
+
+Use well-labelled, accessible text fields.
+
+Ensure:
+
+- Input focus works.
+- Dictated text can be inserted.
+- Text can be edited.
+- Submission is controlled by the user.
+- Text fields support system dictation.
+- The app's own microphone continues working independently.
+
+Add a help explanation that users may use Wispr Flow or their device's voice typing feature to dictate into Sanjog.
+
+Wispr Flow must not be required to use Sanjog.
+
+Do not build a decorative fake Wispr connection.
+
+---
+
+# 21. SANJOG ASSISTANT — সঞ্জোগ সহায়ক
+
+Create a functional conversational help experience.
+
+It should help users:
+
+- Understand how Sanjog works.
+- Navigate.
+- Find videos.
+- Discover lessons.
+- Understand scams.
+- Learn technology.
+- Use YouTube.
+- Use Instagram.
+- Learn AI.
+- Understand basic financial concepts.
+- Find trusted resources.
+- Access Help & Safety.
+
+Example:
+
+User:
+"আমি বুঝতে পারছি না কীভাবে ভিডিও চালাব।"
+
+Assistant:
+"কোনো সমস্যা নেই। ভিডিওর নাম বলতে পারেন, অথবা বাংলা গল্প বা রবীন্দ্রসঙ্গীতের মতো একটি বিভাগ বেছে নিতে পারেন।"
+
+User:
+"আমি AI শিখতে চাই।"
+
+Assistant:
+"চমৎকার। আমরা একদম শুরু থেকে শিখব। প্রথমে জানব AI কী এবং কীভাবে দৈনন্দিন কাজে ব্যবহার করা যায়।"
+
+## Architecture
+
+Priority one:
+
+Local deterministic help for common commands and guidance.
+
+Priority two:
+
+Optional conversational AI using a secure backend.
+
+If using Gemini:
+
+- Keep API keys on the server.
+- Never expose keys in frontend JavaScript.
+- Use environment variables.
+- Provide clear configuration instructions.
+- Handle errors and quotas.
+- Do not make the core app depend on Gemini.
+- Provide fallback when offline.
+- Never pretend an AI response is verified official advice.
+
+The assistant must:
+
+- Use simple Bengali by default.
+- Support English.
+- Support mixed Bengali-English queries.
+- Keep responses concise.
+- Offer more explanation.
+- Be respectful.
+- Avoid hallucinated facts.
+- Distinguish official information from general explanations.
+- Avoid unsafe financial, medical or legal recommendations.
+- Route emergency situations to appropriate verified resources.
+
+The local assistant must remain functional when external AI services are not available.
+
+---
+
+# 22. HELP & SAFETY HUB
+
+Create a dedicated, highly visible Help & Safety area.
+
+Include:
+
+- Emergency assistance.
+- Cybercrime guidance.
+- Scam reporting.
+- Trusted digital safety education.
+- Trusted contact handoff where safely implemented.
+- Simple technology help.
+- Call options.
+- Official web resources.
+
+Use verified official Indian helpline information.
+
+Cyber financial fraud:
+1930
+
+National Cyber Crime Reporting Portal:
+https://cybercrime.gov.in/
+
+Emergency response:
+112
+
+Verify any additional contact numbers before publishing them.
+
+For emergency actions:
+
+- Never automatically place calls from ambiguous recognition.
+- Show the number.
+- Explain the purpose.
+- Require user confirmation.
+- Provide cancellation.
+- Use an appropriate device call handoff.
+- Clearly explain that Sanjog does not dispatch emergency help.
+- Do not claim a successful call unless confirmed by the device/user.
+
+Never make the emergency feature dependent on the AI assistant.
+
+Emergency resources must be accessible without registration.
+
+---
+
+# 23. BENGALI LANGUAGE QUALITY ASSURANCE
+
+Perform a complete language audit of the entire application.
+
+Review every visible Bengali string.
+
+Check:
+
+- Spelling.
+- Grammar.
+- Natural phrasing.
+- Sentence construction.
+- Punctuation.
+- Unicode consistency.
+- Bengali-script consistency.
+- Bengali-English mixing.
+- Button labels.
+- Navigation.
+- Headings.
+- Settings.
+- Help.
+- Errors.
+- Loading states.
+- Search states.
+- Confirmation messages.
+- Learning content.
+- Quiz explanations.
+- Chatbot responses.
+- Accessibility instructions.
+
+Avoid awkward literal translations.
+
+Do not use unnecessary English when familiar Bengali wording is clearer.
+
+Do not use difficult literary Bengali where everyday language is more understandable.
+
+Use consistent terminology.
+
+Preferred glossary:
+
+Welcome — স্বাগতম  
+Speak — কথা বলুন  
+Listen — শুনুন  
+Search — খুঁজুন  
+Confirm — নিশ্চিত করুন  
+Cancel — বাতিল করুন  
+Play — চালান  
+Pause — থামান  
+Resume — আবার চালান  
+Stop — বন্ধ করুন  
+Next — পরেরটি  
+Previous — আগেরটি  
+Captions — সাবটাইটেল  
+Settings — সেটিংস  
+Help — সাহায্য  
+Retry — আবার চেষ্টা করুন  
+Back — ফিরে যান  
+Emergency — জরুরি সাহায্য  
+Call — ফোন করুন  
+Learn — শিখুন  
+Continue learning — শেখা চালিয়ে যান  
+Bookmark — সংরক্ষণ করুন  
+Scam awareness — প্রতারণা সম্পর্কে সচেতনতা  
+Online safety — অনলাইন নিরাপত্তা  
+Finance — অর্থ ও আর্থিক শিক্ষা  
+Digital skills — ডিজিটাল দক্ষতা  
+
+Have all Bengali content reviewed for native-level naturalness.
+
+Do not claim perfect voice recognition.
+
+Recognition varies with browser, accent, speech speed, background noise and microphone quality.
+
+---
+
+# 24. ENGLISH LANGUAGE QUALITY ASSURANCE
+
+Review every English string.
+
+Correct:
+
+- Grammar.
+- Spelling.
+- Punctuation.
+- Capitalisation.
+- Terminology.
+- Sentence clarity.
+- Accessibility descriptions.
+- Headings.
+- Button labels.
+- Errors.
+- Settings.
+- Empty states.
+- Learning content.
+- Quiz explanations.
+
+No known spelling or grammar issues should remain.
+
+Avoid inconsistent naming between screens.
+
+---
+
+# 25. ACCESSIBILITY
+
+Voice-first, never voice-only.
+
+Implement and test:
+
+- Large readable typography.
+- Bengali-compatible fonts.
+- High contrast.
+- Reduced motion.
+- Large interactive controls.
+- Screen-reader labels.
+- Semantic controls.
+- Keyboard navigation.
+- Logical focus order.
+- Visible focus.
+- Clear feedback.
+- Captions.
+- Transcript.
+- Text alternatives.
+- Touch alternatives.
+- Error recovery.
+- Read-aloud support.
+- Adjustable speech speed where supported.
+- Simple Bengali instructions.
+- Confirmation before actions.
+- No unnecessary time restrictions.
+
+Aim for WCAG 2.2 AA where practical.
+
+Support different levels of digital familiarity.
+
+Do not rely on colour alone.
+
+Do not assume that every disabled person has the same needs.
+
+Make each learning lesson easy to read and listen to.
+
+---
+
+# 26. VISUAL DESIGN AND IMMERSIVE EXPERIENCE
+
+Preserve the current Sanjog identity.
+
+Visual direction:
+
+- Midnight navy.
+- Warm ivory.
+- Soft lavender accents.
+- Subtle gradients.
+- Spacious layout.
+- Rounded surfaces.
+- Soft shadows.
+- Strong contrast.
+- Bengali-friendly typography.
+- High-quality visual hierarchy.
+- Calm transitions.
+- Minimal clutter.
+
+The experience should feel like a premium, thoughtfully designed accessibility product.
+
+Not like an ordinary AI-generated admin dashboard.
+
+All screens should have consistent:
+
+- Buttons.
+- Cards.
+- Typography.
+- Icons.
+- Spacing.
+- Navigation.
+- Modals.
+- Alerts.
+- Confirmation states.
+- Listening states.
+- Error states.
+- Empty states.
+- Loading states.
+
+Every visible button must have a functioning action.
+
+Do not leave dead controls.
+
+Do not show success when an action fails.
+
+Do not create fake loading.
+
+Do not create decorative integration buttons that do nothing.
+
+Respect reduced-motion settings.
+
+Make the mobile experience excellent.
+
+---
+
+# 27. PRIVACY AND SECURITY
+
+- No always-on microphone.
+- No hidden recording.
+- No unnecessary voice data storage.
+- No unnecessary personal data collection.
+- No unnecessary location access.
+- No hidden external data sharing.
+- No client-side API secrets.
+- No unsafe OAuth implementation.
+- No asking for passwords, OTPs or PINs.
+- No storing banking details.
+- No asking users to provide sensitive scam evidence inside ordinary chat.
+- Clear labels for external services.
+- Explicit confirmation before calls or messages.
+- Local-first preferences and learning progress where possible.
+- Graceful offline behavior.
+
+Do not require an account for the core product.
+
+---
+
+# 28. TECHNICAL QUALITY AND STABILITY
+
+Work with the existing React, TypeScript and Vite application.
+
+Maintain reusable architecture.
+
+Add dependencies only when necessary.
+
+Prevent:
+
+- Duplicate event handlers.
+- Stale React state.
+- Incorrect effect dependencies.
+- Infinite loops.
+- Unhandled promises.
+- Broken routes.
+- Invalid component state.
+- Broken modals.
+- Stuck microphone states.
+- Stuck audio states.
+- Duplicate playback commands.
+- Search race conditions.
+- Invalid video IDs.
+- Broken external URLs.
+- Improper cleanup.
+- Memory leaks.
+- Mobile rendering problems.
+
+Provide accessible loading, error and recovery states.
+
+Do not cause the existing functionality to regress.
+
+---
+
+# 29. FULL TESTING REQUIREMENTS
+
+Do not merely inspect code and claim it works.
+
+Run the available checks:
+
+npm install
+
+npm run build
+
+npm test
+
+npm run lint
+
+Use the project's actual scripts.
+
+If a script is missing, report that rather than inventing a passing result.
+
+Test:
+
+A. Home screen  
+B. Bengali language  
+C. English language  
+D. Microphone  
+E. Transcript  
+F. Edit transcript  
+G. Confirm  
+H. Cancel  
+I. Text input  
+J. Search  
+K. Category filters  
+L. Number-based selection  
+M. Real video playback  
+N. Pause  
+O. Resume  
+P. Seek  
+Q. Next and previous  
+R. Captions  
+S. Favorites  
+T. Recently watched  
+U. Settings  
+V. Text size  
+W. Contrast  
+X. Reduced motion  
+Y. Help  
+Z. Learning hub  
+AA. Lesson search  
+AB. Bengali lesson display  
+AC. Read-aloud  
+AD. Quizzes  
+AE. Bookmarks  
+AF. Continue learning  
+AG. Scam lessons  
+AH. YouTube lessons  
+AI. Instagram lessons  
+AJ. Online business lessons  
+AK. Finance lessons  
+AL. AI learning lessons  
+AM. External links  
+AN. YouTube handoff or integration  
+AO. Google Search handoff  
+AP. Maps handoff  
+AQ. Wispr-compatible text field  
+AR. Helpline display  
+AS. Call confirmation  
+AT. Local help assistant  
+AU. Optional AI error fallback  
+AV. Mobile layout  
+AW. Keyboard navigation  
+AX. Screen-reader semantics  
+AY. Offline fallback  
+AZ. Production deployment.
+
+Test actual resulting UI behavior.
+
+Check console errors.
+
+Check responsive layouts.
+
+Test at least one desktop and one mobile-sized viewport.
+
+When hardware microphone testing is unavailable, explicitly label the result NOT TESTED rather than PASS.
+
+---
+
+# 30. DOCKER AND REPOSITORY
+
+Preserve and complete:
+
+- Dockerfile
+- docker-compose.yml
+- .dockerignore
+- .gitignore
+- README.md
+- .env.example
+
+The main application should support:
+
+docker compose up --build
+
+Expose port 3000.
+
+Bind to 0.0.0.0 where appropriate.
+
+The core app should start without a paid API key.
+
+Optional services must have documented fallbacks.
+
+Verify that the project can be cloned and run using the README instructions.
+
+Document:
+
+- Product overview.
+- Problem and target users.
+- Features.
+- Learning hub.
+- Accessibility.
+- Supported browsers.
+- Voice limitations.
+- Video sources and licences.
+- External integrations.
+- API configuration.
+- Environment variables.
+- Privacy.
+- Local setup.
+- Production build.
+- Docker.
+- Testing.
+- Known limitations.
+- Demo mode.
+
+Do not expose any secret in GitHub.
+
+---
+
+# 31. DEMONSTRATION MODE
+
+Preserve or implement a dependable demo experience for judges.
+
+Judges must be able to try the core journey even if their microphone is unavailable.
+
+Demo mode may use a clearly labelled sample transcript.
+
+It must never pretend that simulated speech came from a real microphone.
+
+Demonstrate:
+
+- Bengali voice request.
+- Transcript.
+- Confirmation.
+- Search.
+- Video selection.
+- Actual playback.
+- Pause and resume.
+- Captions.
+- Learn & Grow search.
+- Scam awareness lesson.
+- AI beginner lesson.
+- Accessibility settings.
+- Help and Safety.
+
+Ensure demo mode is reliable and easy to reset.
+
+---
+
+# 32. IMPLEMENTATION PRIORITY — DO NOT OVERBUILD
+
+Work in controlled phases.
+
+## PHASE 0 — AUDIT
+
+Inspect all existing functionality and create an implementation report.
+
+## PHASE 1 — CORE RELIABILITY
+
+Fix the original Sanjog experience:
+
+- Voice.
+- Transcript.
+- Confirmation.
+- Search.
+- Selection.
+- Playback.
+- Voice player commands.
+- Captions.
+- Error handling.
+
+## PHASE 2 — LANGUAGE AND ACCESSIBILITY
+
+- Full Bengali audit.
+- Full English audit.
+- UI consistency.
+- Responsive design.
+- Accessibility fixes.
+- Keyboard and text fallback.
+
+## PHASE 3 — LEARN & GROW MVP
+
+Create the learning hub with these categories:
+
+1. Scam Awareness.
+2. YouTube Mastery.
+3. Instagram Mastery.
+4. Online Business.
+5. Money & Finance.
+6. Learn AI.
+7. Digital Confidence.
+8. Online Skills & Careers.
+9. Cybersecurity.
+10. Digital Creativity.
+
+Implement searchable content, short lessons, read-aloud, bookmarks and quizzes.
+
+Do not generate empty placeholders.
+
+## PHASE 4 — SAFETY
+
+Implement:
+
+- Help & Safety.
+- Verified cybercrime information.
+- 1930.
+- Cybercrime reporting handoff.
+- 112 emergency handoff.
+- Confirmation.
+- Clear privacy and safety instructions.
+
+## PHASE 5 — INTEGRATIONS
+
+Implement only genuine, supported functionality:
+
+- YouTube search handoff and authorized embeds.
+- Google Search.
+- Google Maps handoff.
+- Google Translate handoff.
+- Wispr-compatible dictation fields.
+- Local conversational assistant.
+- Optional server-side AI assistant if secure and feasible.
+
+Do not sacrifice the core app to build unnecessary OAuth integrations.
+
+## PHASE 6 — FINAL QUALITY
+
+- Test all controls.
+- Test all learning topics.
+- Verify all sources.
+- Fix language issues.
+- Check browser console.
+- Check mobile.
+- Run build and tests.
+- Test Docker.
+- Prepare deployment.
+
+## PHASE 7 — FREEZE SUBMISSION VERSION
+
+Do not introduce risky new features after the final verified build.
+
+Create a clear final README and ensure the public repository matches the deployed application.
+
+---
+
+# 33. FINAL AUDIT REPORT
+
+At completion, provide a structured report.
+
+For every feature, use:
+
+PASS — implemented and actually tested.
+
+PARTIAL — implemented but limited or not fully verified.
+
+FAIL — not working.
+
+NOT TESTED — could not test in the available environment.
+
+Report:
+
+1. Original features preserved.
+2. Features repaired.
+3. Features added.
+4. Learn & Grow categories completed.
+5. Number of genuine lessons created.
+6. Bengali QA corrections.
+7. English QA corrections.
+8. Voice test results.
+9. Search test results.
+10. Player test results.
+11. Caption test results.
+12. Accessibility test results.
+13. Scam-awareness content sources.
+14. Financial education sources.
+15. YouTube integration status.
+16. Instagram learning resources.
+17. Google integration status.
+18. Wispr compatibility status.
+19. Helpline verification status.
+20. Chatbot status.
+21. Security review.
+22. Files changed.
+23. Dependencies changed.
+24. Tests run.
+25. Production build result.
+26. Docker result.
+27. Deployment readiness.
+28. Remaining limitations.
+
+Do not invent test results.
+
+Do not claim integrations work unless they have genuinely been tested.
+
+Do not claim that the app supports every Bengali accent.
+
+Do not claim that an external service is connected when the app merely opens its website.
+
+Do not claim that an emergency call or report was completed when it was not.
+
+---
+
+# 34. FINAL PRODUCT STANDARD
+
+The finished Sanjog application must deliver a genuinely useful experience.
+
+A user should be able to say:
+
+"আমি একটা বাংলা গল্প দেখতে চাই।"
+
+Sanjog finds videos.
+
+"প্রথমটা চালাও।"
+
+Sanjog plays the selected video.
+
+"আস্তে চালাও।"
+
+Sanjog adjusts playback when supported.
+
+"সাবটাইটেল দেখাও।"
+
+Sanjog displays available captions.
+
+"আমি অনলাইন প্রতারণা থেকে বাঁচতে চাই।"
+
+Sanjog provides accessible scam-awareness lessons.
+
+"আমাকে Instagram শেখাও।"
+
+Sanjog provides beginner-friendly lessons.
+
+"আমি অনলাইনে ব্যবসা শুরু করতে চাই।"
+
+Sanjog provides structured business-learning guidance.
+
+"আমি AI শিখতে চাই।"
+
+Sanjog teaches from the basics.
+
+"আমাকে টাকা সঞ্চয় করতে শেখাও।"
+
+Sanjog provides safe, general financial-literacy education.
+
+"আমি বুঝতে পারছি না।"
+
+Sanjog explains calmly and simply.
+
+"আমার সাহায্য দরকার।"
+
+Sanjog provides appropriate help and safety options.
+
+The product must be accessible, trustworthy, educational, useful and dependable.
+
+The central philosophy:
+
+TECHNOLOGY SHOULD ADAPT TO PEOPLE, NOT FORCE PEOPLE TO ADAPT TO TECHNOLOGY.
+
+Do not stop after writing a plan.
+
+Audit the existing project.
+
+Implement the highest-priority improvements.
+
+Run the application.
+
+Test actual user interactions.
+
+Fix genuine problems.
+
+Build.
+
+Verify.
+
+Report honestly.
+
+Deliver the best possible functional SANJOG Round 2 product without sacrificing reliability, privacy or accessibility.
